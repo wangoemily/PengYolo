@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PengYolo — Tour Hong Kong's Hidden Communities</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #D7000F;
+  --red-bg: #FCECEA;
+  --green: #2E7D52;
+  --green-bg: #EAF4EE;
+  --ink: #1A1A1A;
+  --ink-2: #4A4A4A;
+  --ink-3: #8A8A8A;
+  --cream: #FAF8F3;
+  --line: rgba(0,0,0,0.09);
+  --bg: #FAF8F3;
+  --bg-2: #F2EFE9;
+  --r: 12px;
+  --r-lg: 20px;
+}
+
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+/* NAV */
+nav {
+  height: 64px;
+  background: rgba(250,248,243,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; position: sticky; top: 0; z-index: 200;
+}
+.logo {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 1.4rem; color: var(--red); cursor: pointer;
+}
+.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a { font-size: 0.875rem; color: var(--ink-2); text-decoration: none; cursor: pointer; font-weight: 500; transition: color 0.15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 0.75rem; }
+.btn-ghost { background: none; border: 1.5px solid var(--line); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; padding: 8px 16px; border-radius: 100px; cursor: pointer; transition: all 0.15s; }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-solid { background: var(--red); border: none; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; padding: 8px 18px; border-radius: 100px; cursor: pointer; transition: background 0.15s; }
+.btn-solid:hover { background: #B8000D; }
+
+/* COLLAB BAR */
+.collab-bar {
+  background: var(--green); color: white;
+  text-align: center; padding: 9px 2rem;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em;
+}
+.collab-bar a { color: rgba(255,255,255,0.9); text-decoration: underline; font-weight: 600; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 88vh; align-items: center;
+  padding: 4rem 5rem; gap: 5rem;
+  background: #FAFAF8;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--red-bg); color: var(--red);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.hero-tag::before { content:''; width:6px; height:6px; background:var(--red); border-radius:50%; animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem); font-weight: 700; line-height: 1.1;
+  margin-bottom: 1.5rem; color: var(--ink);
+}
+.hero h1 strong { color: var(--red); font-style: italic; }
+.hero p { font-size: 1rem; color: var(--ink-2); line-height: 1.7; max-width: 460px; margin-bottom: 2.5rem; }
+.hero-btns { display: flex; gap: 0.75rem; }
+.hero-btn-primary {
+  background: var(--red); color: white; border: none; cursor: pointer;
+  padding: 13px 26px; border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.hero-btn-primary:hover { background: #A8000C; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(215,0,15,0.25); }
+.hero-btn-secondary {
+  background: none; color: var(--ink); border: 1.5px solid rgba(0,0,0,0.2); cursor: pointer;
+  padding: 13px 26px; border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.hero-btn-secondary:hover { border-color: var(--ink); background: var(--ink); color: white; }
+
+.hero-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.stat-num { font-size: 1.6rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.stat-label { font-size: 0.75rem; color: var(--ink-3); margin-top: 2px; }
+
+/* Hero photo grid */
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px;
+  gap: 12px; border-radius: var(--r-lg); overflow: hidden;
+}
+.hero-photo {
+  border-radius: var(--r); overflow: hidden; position: relative;
+  display: flex; align-items: flex-end;
+  background: var(--bg-2);
+}
+.hero-photo.span2 { grid-column: span 2; }
+.hero-photo-inner {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; position: relative;
+  transition: transform 0.4s;
+}
+.hero-photo:hover .hero-photo-inner { transform: scale(1.04); }
+.hero-photo-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.65));
+  color: white; padding: 1.5rem 1rem 0.75rem;
+  font-size: 0.8rem; font-weight: 600;
+}
+.hero-photo-label span { font-size: 0.68rem; font-weight: 400; opacity: 0.8; display: block; margin-top: 1px; }
+.c-nepal { background: linear-gradient(135deg, #F5EDE4, #EBD9C8); }
+.c-india { background: linear-gradient(135deg, #F5ECD8, #EDD9B4); }
+.c-thai  { background: linear-gradient(135deg, #DDE8F0, #C8D8E8); }
+.c-indo  { background: linear-gradient(135deg, #DAF0E4, #BEE0CE); }
+
+/* ══════════════════════════════
+   TRUST BAR
+══════════════════════════════ */
+.trust-bar {
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 1.5rem 5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  background: var(--bg-2);
+}
+.trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--ink-2); }
+.trust-item strong { color: var(--ink); font-weight: 600; }
+.trust-icon { font-size: 1.2rem; }
+.trust-divider { width: 1px; height: 32px; background: var(--line); }
+
+/* ══════════════════════════════
+   SECTION COMMON
+══════════════════════════════ */
+.section { padding: 5rem; }
+.section.gray { background: var(--bg-2); }
+.section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 2.5vw, 2.4rem); font-weight: 700; color: var(--ink); line-height: 1.2; }
+.section-title strong { color: var(--red); }
+.section-sub { font-size: 0.95rem; color: var(--ink-2); margin-top: 0.6rem; line-height: 1.6; }
+
+/* ══════════════════════════════
+   PACKAGES
+══════════════════════════════ */
+.packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.pkg-card {
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.75rem;
+  background: white; position: relative; transition: box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.pkg-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); }
+.pkg-card.popular { border-color: var(--red); }
+.popular-badge {
+  position: absolute; top: -1px; right: 20px;
+  background: var(--red); color: white;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 4px 12px; border-radius: 0 0 8px 8px; text-transform: uppercase;
+}
+.pkg-icon { font-size: 2rem; margin-bottom: 1rem; }
+.pkg-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
+.pkg-desc { font-size: 0.83rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 1.25rem; }
+.pkg-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+.pkg-features li { font-size: 0.82rem; color: var(--ink-2); display: flex; align-items: flex-start; gap: 8px; }
+.pkg-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+.pkg-price { font-size: 1.5rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.pkg-price span { font-size: 0.8rem; font-weight: 400; color: var(--ink-3); }
+.pkg-btn {
+  width: 100%; margin-top: 1rem; padding: 11px; border-radius: 100px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  border: 1.5px solid var(--line); background: white; color: var(--ink); transition: all 0.15s;
+}
+.pkg-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+.pkg-btn.primary { background: var(--red); color: white; border-color: var(--red); }
+.pkg-btn.primary:hover { background: #B8000D; border-color: #B8000D; }
+
+/* ══════════════════════════════
+   HOW IT WORKS
+══════════════════════════════ */
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-top: 2.5rem; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.step { text-align: center; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 2px solid var(--red); color: var(--red);
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+.step h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+.step p { font-size: 0.85rem; color: var(--ink-3); line-height: 1.6; }
+
+/* ══════════════════════════════
+   MISSION BAND
+══════════════════════════════ */
+.mission {
+  background: var(--ink); color: white;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  padding: 5rem; align-items: center;
+}
+.mission-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(46,125,82,0.25); color: #7ED8A8;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 1.25rem;
+}
+.mission h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 2.5vw, 2.3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+.mission h2 strong { color: #7ED8A8; }
+.mission p { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.75; }
+.mission-pillars { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.75rem; }
+.pillar {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 1rem 1.25rem; border-radius: var(--r);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+}
+.pillar-icon { font-size: 1.25rem; flex-shrink: 0; }
+.pillar h5 { font-size: 0.85rem; font-weight: 600; margin-bottom: 3px; }
+.pillar p { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.mission-cta {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-lg); padding: 2rem;
+}
+.mission-cta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+.mission-cta p { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 1.5rem; }
+.mission-cta-btn {
+  width: 100%; padding: 13px; border-radius: 100px; background: white; color: var(--ink);
+  border: none; cursor: pointer; font-size: 0.875rem; font-weight: 700;
+  font-family: 'DM Sans', sans-serif; transition: background 0.15s;
+}
+.mission-cta-btn:hover { background: #F0F0F0; }
+
+/* ══════════════════════════════
+   REVIEWS
+══════════════════════════════ */
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.review {
+  background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--r-lg); padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.review-stars { color: #F5A623; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+.review-text { font-size: 0.85rem; color: var(--ink-2); line-height: 1.7; margin-bottom: 1.1rem; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-av {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--red-bg);
+  color: var(--red); display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+}
+.review-name { font-size: 0.85rem; font-weight: 600; }
+.review-meta { font-size: 0.72rem; color: var(--ink-3); margin-top: 1px; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: #111; color: rgba(255,255,255,0.5);
+  padding: 3.5rem 5rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 800; color: var(--red); margin-bottom: 0.75rem; }
+.footer-desc { font-size: 0.8rem; line-height: 1.65; max-width: 260px; }
+footer h5 { color: white; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.9rem; letter-spacing: 0.02em; }
+footer a { display: block; font-size: 0.78rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.45); text-decoration: none; cursor: pointer; transition: color 0.12s; }
+footer a:hover { color: white; }
+.footer-bottom {
+  background: #0A0A0A; padding: 1rem 5rem;
+  text-align: center; font-size: 0.72rem; color: rgba(255,255,255,0.25);
+}
+.footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+.footer-bottom a:hover { color: white; }
+
+/* ══════════════════════════════
+   BROWSE PAGE
+══════════════════════════════ */
+.browse-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); }
+.browse-sidebar {
+  background: var(--cream); border-right: 1px solid var(--line);
+  padding: 1.5rem; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto;
+}
+.sidebar-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 1.5rem; }
+.filter-section { margin-bottom: 1.5rem; }
+.filter-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.6rem; }
+.chip {
+  display: inline-block; padding: 5px 12px; border-radius: 100px;
+  border: 1.5px solid var(--line); font-size: 0.78rem; cursor: pointer;
+  transition: all 0.12s; margin: 3px 3px 3px 0; color: var(--ink-2); background: white;
+  font-family: 'DM Sans', sans-serif;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+.browse-main { padding: 1.75rem 2rem 6rem; background: var(--cream); }
+.browse-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.browse-header h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.browse-header p { font-size: 0.82rem; color: var(--ink-3); margin-top: 3px; }
+.sort-sel {
+  padding: 8px 12px; border: 1.5px solid var(--line); border-radius: var(--r);
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--ink-2); background: white; cursor: pointer; outline: none;
+}
+.tabs { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+.tab {
+  padding: 8px 18px; border-radius: 100px; border: 1.5px solid var(--line);
+  font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--ink-2); background: white;
+  transition: all 0.12s; font-family: 'DM Sans', sans-serif;
+}
+.tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+.mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+.mode-label { font-size: 0.78rem; color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+.mode-btn {
+  padding: 6px 14px; border-radius: 100px; border: 1.5px solid var(--line);
+  font-size: 0.78rem; font-weight: 600; cursor: pointer; color: var(--ink-2); background: white;
+  transition: all 0.12s; font-family: 'DM Sans', sans-serif;
+}
+.mode-btn.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* Tier pills */
+.tier-row { background: var(--bg-2); border-radius: var(--r); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.tier-row-label { font-size: 0.72rem; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+.tier-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.tier-pill {
+  padding: 8px 16px; border-radius: 100px; border: 1.5px solid var(--line);
+  font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--ink-2); background: white;
+  transition: all 0.12s; font-family: 'DM Sans', sans-serif;
+}
+.tier-pill.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* Cards */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.card {
+  background: white; border: 1px solid rgba(0,0,0,0.08); border-radius: var(--r-lg);
+  overflow: hidden; cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); transform: translateY(-3px); }
+.card.selected { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(0,0,0,0.12); }
+.card-thumb {
+  height: 148px; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; position: relative; background: var(--bg-2);
+}
+.card-tag {
+  position: absolute; top: 10px; left: 10px;
+  background: white; color: var(--ink-2);
+  font-size: 0.62rem; font-weight: 600; padding: 3px 8px;
+  border-radius: 5px; border: 1px solid var(--line);
+}
+.card-body { padding: 0.875rem 1rem; }
+.card-body h4 { font-size: 0.875rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.35; }
+.card-body p { font-size: 0.72rem; color: var(--ink-3); line-height: 1.45; margin-bottom: 6px; }
+.card-meta { font-size: 0.72rem; color: var(--ink-3); margin-bottom: 8px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+.card-price { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.card-price span { font-size: 0.68rem; font-weight: 400; color: var(--ink-3); }
+.card-rating { font-size: 0.72rem; color: var(--ink-3); }
+.card-rating strong { color: var(--ink); }
+.card-book-btn {
+  width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px;
+  font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  border: 1.5px solid var(--line); background: white; color: var(--ink-2); transition: all 0.12s;
+}
+.card-book-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+/* BOOKING BAR */
+.booking-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: white; border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  transform: translateY(100%); opacity: 0; transition: all 0.3s;
+}
+.booking-bar.visible { transform: translateY(0); opacity: 1; }
+.people-ctrl { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-right: 1.25rem; border-right: 1px solid var(--line); flex-shrink: 0; }
+.people-ctrl-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.people-btns { display: flex; align-items: center; gap: 8px; }
+.people-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line);
+  background: white; cursor: pointer; font-size: 0.9rem; display: flex;
+  align-items: center; justify-content: center; color: var(--ink-2); transition: all 0.12s;
+  font-family: 'DM Sans', sans-serif;
+}
+.people-btn:hover { border-color: var(--ink); color: var(--ink); }
+.people-count { font-size: 1.1rem; font-weight: 700; min-width: 18px; text-align: center; }
+.people-sub { font-size: 0.65rem; color: var(--ink-3); }
+.bar-slots { display: flex; gap: 0.75rem; flex: 1; }
+.bar-slot {
+  flex: 1; min-width: 180px; padding: 8px 12px; border-radius: var(--r);
+  border: 1.5px dashed var(--line); background: var(--bg-2);
+  display: flex; align-items: center; gap: 8px; transition: all 0.15s;
+}
+.bar-slot.filled { border-style: solid; border-color: var(--ink); background: white; }
+.bar-slot-icon { font-size: 1rem; flex-shrink: 0; }
+.bar-slot-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); display: block; }
+.bar-slot-name { font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+.bar-total { flex-shrink: 0; text-align: right; }
+.bar-total-label { font-size: 0.65rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.bar-total-price { font-size: 1.5rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; margin-top: 2px; }
+.bar-cta {
+  background: var(--red); color: white; border: none; cursor: pointer;
+  padding: 13px 22px; border-radius: 100px; font-size: 0.875rem; font-weight: 700;
+  font-family: 'DM Sans', sans-serif; white-space: nowrap; transition: background 0.15s; flex-shrink: 0;
+}
+.bar-cta:hover:not(:disabled) { background: #B8000D; }
+.bar-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+.bar-save {
+  width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line);
+  background: white; cursor: pointer; font-size: 1.1rem; display: flex;
+  align-items: center; justify-content: center; transition: all 0.12s; flex-shrink: 0;
+}
+.bar-save:hover { border-color: var(--red); color: var(--red); }
+
+/* CHECKOUT */
+.checkout-wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+.checkout-back { background: none; border: none; cursor: pointer; font-size: 0.82rem; color: var(--ink-3); font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 4px; margin-bottom: 1.5rem; transition: color 0.12s; }
+.checkout-back:hover { color: var(--ink); }
+.checkout-grid { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+.checkout-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+.co-section { background: white; border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1rem; }
+.co-section h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
+.field input, .field select, .field textarea {
+  padding: 9px 12px; border: 1.5px solid var(--line); border-radius: var(--r);
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--ink); outline: none; transition: border-color 0.12s; background: white;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
+.field textarea { resize: vertical; min-height: 80px; }
+.login-gate {
+  background: var(--bg-2); border: 1.5px solid var(--line); border-radius: var(--r-lg);
+  padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.login-gate h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 2px; }
+.login-gate p { font-size: 0.75rem; color: var(--ink-3); }
+.co-confirm-btn {
+  width: 100%; padding: 15px; border-radius: 100px; background: var(--red); color: white;
+  border: none; cursor: pointer; font-size: 0.95rem; font-weight: 700;
+  font-family: 'DM Sans', sans-serif; transition: background 0.15s; margin-top: 0.5rem;
+}
+.co-confirm-btn:hover { background: #B8000D; }
+
+/* Order summary sidebar */
+.order-card { background: white; border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; position: sticky; top: 84px; }
+.order-card h3 { font-size: 0.9rem; font-weight: 700; padding-bottom: 0.875rem; border-bottom: 1px solid var(--line); margin-bottom: 0.875rem; }
+.order-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.order-item:last-of-type { border-bottom: none; }
+.order-item-icon { width: 38px; height: 38px; border-radius: var(--r); background: var(--bg-2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.order-item-info { flex: 1; }
+.order-item-info h5 { font-size: 0.82rem; font-weight: 600; }
+.order-item-info p { font-size: 0.72rem; color: var(--ink-3); margin-top: 2px; }
+.order-item-price { font-size: 0.875rem; font-weight: 700; flex-shrink: 0; }
+.order-total { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 700; padding-top: 10px; border-top: 2px solid var(--line); margin-top: 6px; }
+.order-note { background: var(--green-bg); border-radius: var(--r); padding: 10px 12px; font-size: 0.72rem; color: var(--green); line-height: 1.5; margin-top: 1rem; }
+.order-note a { color: var(--green); }
+.tier-pill-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+  margin-bottom: 0.75rem;
+}
+
+/* CONFIRM */
+.confirm-wrap { max-width: 560px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+.confirm-icon { font-size: 3.5rem; margin-bottom: 1.25rem; }
+.confirm-wrap h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.confirm-wrap p { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; margin-bottom: 0.5rem; }
+.confirm-card { background: var(--bg-2); border-radius: var(--r-lg); padding: 1.25rem; margin: 1.75rem 0; text-align: left; }
+.confirm-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
+.confirm-row:last-child { border-bottom: none; }
+.confirm-row span:first-child { color: var(--ink-3); }
+.confirm-row span:last-child { font-weight: 600; }
+.confirm-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+/* AUTH MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 500; align-items: center; justify-content: center; padding: 1rem; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: var(--r-lg); padding: 2.25rem; max-width: 400px; width: 100%; position: relative; animation: modal-in 0.2s ease; }
+@keyframes modal-in { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--bg-2); border: none; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.modal h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem; }
+.modal-sub { font-size: 0.82rem; color: var(--ink-3); margin-bottom: 1.5rem; }
+.auth-tabs { display: flex; background: var(--bg-2); border-radius: 100px; padding: 3px; margin-bottom: 1.5rem; gap: 0; }
+.auth-tab { flex: 1; padding: 7px; border-radius: 100px; border: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; font-family: 'DM Sans', sans-serif; background: none; color: var(--ink-3); transition: all 0.15s; }
+.auth-tab.active { background: white; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.auth-form { display: flex; flex-direction: column; gap: 0.875rem; }
+.auth-input { padding: 11px 14px; border: 1.5px solid var(--line); border-radius: var(--r); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: var(--ink); outline: none; transition: border-color 0.12s; }
+.auth-input:focus { border-color: var(--ink); }
+.auth-err { font-size: 0.75rem; color: var(--red); text-align: center; min-height: 1.1em; }
+.auth-submit { background: var(--ink); color: white; border: none; cursor: pointer; padding: 12px; border-radius: 100px; font-size: 0.875rem; font-weight: 700; font-family: 'DM Sans', sans-serif; transition: background 0.12s; }
+.auth-submit:hover { background: #333; }
+
+/* NAV USER */
+.nav-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; transition: all 0.12s; flex-shrink: 0; }
+.nav-user-wrapper { position: relative; }
+.nav-user-menu { position: absolute; top: calc(100% + 8px); right: 0; background: white; border: 1.5px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.1)); min-width: 160px; padding: 6px; display: none; z-index: 300; }
+.nav-user-menu.open { display: block; }
+.nav-user-name { padding: 6px 10px; font-size: 0.72rem; color: var(--ink-3); border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.nav-menu-item { display: block; width: 100%; padding: 7px 10px; border-radius: 7px; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; background: none; border: none; text-align: left; font-family: 'DM Sans', sans-serif; transition: background 0.1s; }
+.nav-menu-item:hover { background: var(--bg-2); color: var(--ink); }
+.nav-menu-item.danger { color: var(--red); }
+.nav-menu-item.danger:hover { background: var(--red-bg); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(16px); background: #111; color: white; padding: 10px 20px; border-radius: 100px; font-size: 0.82rem; font-weight: 500; opacity: 0; transition: all 0.25s; z-index: 600; pointer-events: none; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .explore-page { min-height: 100vh; background: var(--cream); }
+  .explore-topbar { padding: 1.5rem 2rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: 1200px; margin: 0 auto; }
+  .explore-topbar h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+  .explore-topbar h2 em { color: var(--red); font-style: italic; }
+  .explore-search-wrap { position: relative; flex: 1; max-width: 360px; }
+  .explore-search { width: 100%; padding: 10px 16px 10px 40px; border-radius: 100px; border: 1.5px solid var(--border); background: white; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: var(--ink); outline: none; transition: border-color 0.15s; }
+  .explore-search:focus { border-color: var(--red); }
+  .explore-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); font-size: 0.9rem; pointer-events: none; }
+  .explore-cats { display: flex; gap: 8px; padding: 1rem 2rem; overflow-x: auto; max-width: 1200px; margin: 0 auto; scrollbar-width: none; }
+  .explore-cats::-webkit-scrollbar { display: none; }
+  .explore-cat { padding: 7px 18px; border-radius: 100px; white-space: nowrap; border: 1.5px solid var(--border); background: white; cursor: pointer; font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); transition: all 0.15s; }
+  .explore-cat:hover { border-color: var(--red); color: var(--red); }
+  .explore-cat.active { background: var(--red); color: white; border-color: var(--red); }
+  .explore-grid { columns: 4; column-gap: 12px; padding: 0 2rem 6rem; max-width: 1200px; margin: 0 auto; }
+  .explore-card { break-inside: avoid; margin-bottom: 12px; border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; background: white; box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s; }
+  .explore-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .explore-card-visual { width: 100%; display: flex; align-items: center; justify-content: center; background: var(--bg,#FFE8E8); font-size: var(--fs,4rem); min-height: var(--h,180px); position: relative; overflow: hidden; }
+  .explore-card-visual .media-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55) 100%); }
+  .video-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: white; backdrop-filter: blur(4px); font-size: 0.65rem; font-weight: 600; padding: 3px 9px; border-radius: 100px; display: flex; align-items: center; gap: 4px; }
+  .video-badge::before { content: '▶'; font-size: 0.5rem; }
+  .play-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .play-btn-inner { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--ink); box-shadow: 0 2px 12px rgba(0,0,0,0.2); transition: transform 0.2s; }
+  .explore-card:hover .play-btn-inner { transform: scale(1.1); }
+  .explore-card-info { padding: 10px 12px 12px; }
+  .explore-card-title { font-size: 0.85rem; font-weight: 500; color: var(--ink); line-height: 1.4; margin-bottom: 6px; }
+  .explore-card-author { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+  .explore-author-avatar { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .explore-author-name { font-size: 0.75rem; color: var(--ink-muted); }
+  .explore-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .explore-card-tags { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+  .explore-tag { font-size: 0.65rem; color: var(--red); background: var(--red-light); padding: 2px 8px; border-radius: 100px; }
+  .explore-card-likes { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--ink-muted); cursor: pointer; transition: color 0.15s; flex-shrink: 0; user-select: none; }
+  .explore-card-likes:hover { color: var(--red); }
+  .explore-card-likes.liked { color: var(--red); }
+  .like-icon { font-style: normal; }
+  .post-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 500; align-items: center; justify-content: center; padding: 1rem; }
+  .post-modal-overlay.open { display: flex; }
+  .post-modal { background: white; border-radius: 24px; max-width: 860px; width: 100%; max-height: 92vh; overflow: hidden; display: grid; grid-template-columns: 1fr 360px; animation: modal-in 0.25s ease; }
+  .post-modal-media { background: var(--ink); display: flex; align-items: center; justify-content: center; min-height: 400px; position: relative; font-size: 6rem; border-radius: 24px 0 0 24px; overflow: hidden; }
+  .post-modal-media-bg { position: absolute; inset: 0; opacity: 0.12; font-size: 10rem; display: flex; align-items: center; justify-content: center; filter: blur(20px); }
+  .post-modal-right { display: flex; flex-direction: column; overflow-y: auto; max-height: 92vh; }
+  .post-modal-header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .post-modal-author { display: flex; align-items: center; gap: 10px; }
+  .post-modal-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .post-modal-close { background: var(--cream); border: none; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; display: flex; align-items: center; justify-content: center; color: var(--ink-soft); flex-shrink: 0; transition: background 0.15s; }
+  .post-modal-close:hover { background: var(--border); }
+  .post-modal-body { padding: 1.25rem 1.5rem; flex: 1; }
+  .post-modal-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; line-height: 1.3; }
+  .post-modal-text { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.75; margin-bottom: 1rem; }
+  .post-modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .post-modal-tag { font-size: 0.75rem; color: var(--red); background: var(--red-light); padding: 4px 12px; border-radius: 100px; }
+  .post-modal-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 1rem; }
+  .post-modal-rating .stars { color: var(--gold); letter-spacing: 2px; }
+  .post-modal-rating span { font-size: 0.8rem; color: var(--ink-muted); }
+  .comments-section { border-top: 1px solid var(--border); padding: 1rem 1.5rem; flex-shrink: 0; }
+  .comments-title { font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .comment { display: flex; gap: 8px; margin-bottom: 10px; }
+  .comment-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--cream); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: var(--ink-soft); flex-shrink: 0; }
+  .comment-body { flex: 1; }
+  .comment-name { font-size: 0.75rem; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .comment-text { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5; }
+  .comment-input-row { display: flex; gap: 8px; margin-top: 0.75rem; }
+  .comment-input { flex: 1; padding: 8px 14px; border-radius: 100px; border: 1.5px solid var(--border); font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--ink); outline: none; transition: border-color 0.15s; }
+  .comment-input:focus { border-color: var(--red); }
+  .comment-send { background: var(--red); color: white; border: none; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; transition: background 0.15s; flex-shrink: 0; }
+  .comment-send:hover { background: var(--red-dark); }
+  .post-modal-actions { padding: 1rem 1.5rem; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+  .post-action-btn { display: flex; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; font-size: 0.82rem; color: var(--ink-muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s; padding: 7px 12px; border-radius: 100px; }
+  .post-action-btn:hover { background: var(--cream); color: var(--ink); }
+  .post-action-btn.liked { color: var(--red); }
+  @media (max-width: 900px) {
+    .explore-grid { columns: 2; padding: 0 1rem 6rem; }
+    .post-modal { grid-template-columns: 1fr; }
+    .post-modal-media { min-height: 220px; border-radius: 24px 24px 0 0; font-size: 4rem; }
+  }
+
+  .garden-page { padding: 2rem 3rem 6rem; max-width: 1200px; margin: 0 auto; }
+  .garden-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+  .garden-topbar h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .garden-stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .garden-stat {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 18px; display: flex; align-items: center; gap: 8px; font-size: 0.875rem;
+  }
+  .garden-stat-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+  .garden-stat-label { font-size: 0.75rem; color: var(--ink-muted); }
+  .xp-bar-wrap { background: var(--border); border-radius: 100px; height: 6px; width: 120px; overflow: hidden; }
+  .xp-bar-fill { background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; border-radius: 100px; transition: width 0.5s; }
+
+  .garden-layout { display: grid; grid-template-columns: 1fr 280px; gap: 2rem; align-items: start; }
+
+  /* Plot grid */
+  .plot-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    background: #c8e6a0; border-radius: 20px;
+    padding: 1.5rem; border: 3px solid #a5c87a;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .plot {
+    aspect-ratio: 1; border-radius: 12px;
+    background: #8B6534; border: 2px solid #6B4E24;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+  }
+  .plot:hover { transform: scale(1.06); box-shadow: 0 4px 16px rgba(0,0,0,0.15), inset 0 -3px 0 rgba(0,0,0,0.2); }
+  .plot.empty { background: #6B4E24; border-color: #4a3518; }
+  .plot.empty:hover { background: #7a5a2a; }
+  .plot.stage-0 { background: #8B6534; } /* seeded */
+  .plot.stage-1 { background: #7a8c3a; } /* sprout */
+  .plot.stage-2 { background: #5a7a2a; } /* growing */
+  .plot.stage-3 { background: #4a6a1a; } /* nearly ready */
+  .plot.stage-4 { background: #3d5a10; } /* ready to harvest */
+  .plot.stage-4 { animation: bloom-pulse 1.2s infinite; }
+  @keyframes bloom-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(100,200,50,0.4),inset 0 -3px 0 rgba(0,0,0,0.2)} 50%{box-shadow:0 0 0 8px rgba(100,200,50,0),inset 0 -3px 0 rgba(0,0,0,0.2)} }
+  .plot.watered::after { content:'💧'; position:absolute; top:3px; right:4px; font-size:0.6rem; }
+
+  .plot-emoji { font-size: 2rem; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2)); }
+  .plot-progress {
+    position: absolute; bottom: 4px; left: 4px; right: 4px;
+    height: 4px; background: rgba(0,0,0,0.2); border-radius: 100px; overflow: hidden;
+  }
+  .plot-progress-fill { height: 100%; border-radius: 100px; background: #ffe066; transition: width 0.3s; }
+  .plot-timer { position: absolute; top: 3px; left: 4px; font-size: 0.55rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* Sidebar panels */
+  .garden-panel {
+    background: white; border-radius: var(--radius-lg); border: 1px solid var(--border);
+    padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .garden-panel h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+  .seed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seed-btn {
+    background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 10px 8px; text-align: center; cursor: pointer; transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .seed-btn:hover { border-color: var(--red); background: var(--red-light); }
+  .seed-btn.selected { border-color: var(--red); background: var(--red-light); box-shadow: 0 0 0 2px rgba(192,57,43,0.15); }
+  .seed-btn.locked { opacity: 0.4; cursor: not-allowed; }
+  .seed-btn .seed-emoji { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+  .seed-btn .seed-name { font-size: 0.72rem; font-weight: 500; color: var(--ink); display: block; }
+  .seed-btn .seed-time { font-size: 0.65rem; color: var(--ink-muted); }
+  .seed-btn .seed-xp { font-size: 0.65rem; color: #4CAF50; font-weight: 500; }
+
+  /* Action buttons */
+  .garden-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .garden-action-btn {
+    flex: 1; padding: 10px 12px; border-radius: var(--radius); border: 1.5px solid var(--border);
+    background: white; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-weight: 500; text-align: center; transition: all 0.15s; color: var(--ink-soft);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .garden-action-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+  .garden-action-btn.active-tool { border-color: var(--red); color: var(--red); background: var(--red-light); }
+
+  /* Coupons */
+  .coupon-card {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: white; border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+    margin-bottom: 8px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .coupon-card::before { content: ''; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: var(--cream); border-radius: 50%; }
+  .coupon-card::after { content: ''; position: absolute; right: 100px; top: -15px; width: 120px; height: 120px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+  .coupon-value { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .coupon-label { font-size: 0.72rem; opacity: 0.8; margin-top: 2px; }
+  .coupon-code { font-size: 0.7rem; font-weight: 500; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 100px; letter-spacing: 0.1em; }
+  .coupon-use-btn { background: white; color: var(--red); border: none; cursor: pointer; padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 500; font-family: 'DM Sans', sans-serif; margin-right: 32px; transition: all 0.15s; }
+  .coupon-use-btn:hover { background: var(--cream); }
+  .coupon-locked { opacity: 0.5; filter: grayscale(0.5); }
+  .coupon-locked .coupon-value { font-size: 1rem; }
+
+  /* Toast */
+  .garden-toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: white; padding: 10px 20px; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500; z-index: 300; opacity: 0;
+    transition: all 0.3s; pointer-events: none; white-space: nowrap;
+  }
+  .garden-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Level badge */
+  .level-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #FFD700, #FFA500); color: #5a3500; padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .garden-layout { grid-template-columns: 1fr; }
+    .plot-grid { grid-template-columns: repeat(4, 1fr); }
+    .garden-page { padding: 1.5rem 1rem 6rem; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .hero-visual { display: none; }
+    .tiers-grid { grid-template-columns: 1fr; max-width: 480px; }
+    .premium-band { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .builder-layout { grid-template-columns: 1fr; }
+    .builder-sidebar { position: relative; height: auto; }
+    .checkout-layout { grid-template-columns: 1fr; padding: 2rem; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1rem; }
+    section { padding: 3rem 2rem; }
+  }
+</style>
+
+</style>
+</head>
+<body>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <h2>Welcome to PengYolo</h2>
+    <div class="modal-sub">Sign in to save and book your tours</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab(this,'login')">Log In</button>
+      <button class="auth-tab" onclick="switchAuthTab(this,'register')">Sign Up</button>
+    </div>
+    <div class="auth-form" id="form-login">
+      <input class="auth-input" type="email" id="l-email" placeholder="Email">
+      <input class="auth-input" type="password" id="l-pw" placeholder="Password">
+      <div class="auth-err" id="l-err"></div>
+      <button class="auth-submit" onclick="doLogin()">Log In</button>
+    </div>
+    <div class="auth-form" id="form-reg" style="display:none">
+      <input class="auth-input" type="text" id="r-name" placeholder="Your name">
+      <input class="auth-input" type="email" id="r-email" placeholder="Email">
+      <input class="auth-input" type="password" id="r-pw" placeholder="Create password">
+      <div class="auth-err" id="r-err"></div>
+      <button class="auth-submit" onclick="doRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">PengYolo</div>
+  <div class="nav-links">
+    <a onclick="showPage('browse')">Plan</a>
+    <a onclick="showPage('explore')">Explore</a>
+    <a onclick="showPage('garden')">Garden</a>
+    <a onclick="scrollToPkgs()">Packages</a>
+    <a href="https://guidefong.org/directory" target="_blank">GuideFong 街坊商店</a>
+  </div>
+  <div class="nav-right" id="auth-area">
+    <button class="btn-ghost" onclick="openAuth('login')">Log In</button>
+    <button class="btn-solid" onclick="openAuth('register')">Sign Up</button>
+  </div>
+</nav>
+
+<!-- COLLAB BAR -->
+<div class="collab-bar">
+  We work exclusively with small and family-owned businesses across HK — restaurants, shops, studios & more · In partnership with <a href="https://guidefong.org" target="_blank">GuideFong 街坊商店</a>, a <a href="https://www.shared-impact.com" target="_blank">Foundation for Shared Impact</a> initiative
+</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🌿 GuideFong × FSI Collaboration</div>
+      <h1>Meet the people behind Hong Kong's <strong>hidden gems</strong></h1>
+      <p>PengYolo takes you off the tourist trail and into the real Hong Kong — exploring ethnic neighbourhoods, independent shops, studios, and family-owned eateries that don't make the guidebooks.</p>
+      <div class="hero-btns">
+        <button class="hero-btn-primary" onclick="showPage('browse')">Plan</button>
+        <button class="hero-btn-secondary" onclick="scrollToPkgs()">See Packages</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">18</div>
+          <div class="stat-label">HK districts covered</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Small & family-owned</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Avg. rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-photo c-nepal">
+        <div class="hero-photo-inner">🏔️</div>
+        <div class="hero-photo-label">Jordan Nepal Quarter<span>Momos, thali & Himalayan stories</span></div>
+      </div>
+      <div class="hero-photo c-india">
+        <div class="hero-photo-inner">🪔</div>
+        <div class="hero-photo-label">Chung King Spice Walk<span>Indian street food & sweets</span></div>
+      </div>
+      <div class="hero-photo c-thai">
+        <div class="hero-photo-inner">🛕</div>
+        <div class="hero-photo-label">Little Thai Area<span>Kowloon City's Thai enclave</span></div>
+      </div>
+      <div class="hero-photo c-indo">
+        <div class="hero-photo-inner">🌴</div>
+        <div class="hero-photo-label">Indonesian Village<span>Ayam Geprek & Gado-Gado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">🏪</span><div><strong>Small & family-owned only</strong><div style="font-size:0.72rem;color:var(--ink-3)">No chains. No franchises. Ever.</div></div></div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🌏</span><div><strong>GuideFong partners</strong><div style="font-size:0.72rem;color:var(--ink-3)">Minority-owned businesses, verified & supported</div></div></div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span><div><strong>One booking, full day</strong><div style="font-size:0.72rem;color:var(--ink-3)">Activity + dining + confirmation sorted</div></div></div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🗺️</span><div><strong>18 HK districts</strong><div style="font-size:0.72rem;color:var(--ink-3)">From Sai Kung to Sham Shui Po</div></div></div>
+  </div>
+
+  <!-- FOR EVERYONE -->
+  <div class="section" style="background:white">
+    <div class="section-label">For everyone</div>
+    <div class="section-title">Whatever the <em style="font-style:italic;color:var(--red)">occasion</em></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto">
+      <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;border:1px solid rgba(0,0,0,0.07)">
+        <div style="font-size:2rem;margin-bottom:0.875rem">💑</div>
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink)">Couples</div>
+        <div style="font-size:0.82rem;color:var(--ink-3);line-height:1.6">Anniversaries, date nights, random Tuesdays — every outing deserves a plan.</div>
+      </div>
+      <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;border:1px solid rgba(0,0,0,0.07)">
+        <div style="font-size:2rem;margin-bottom:0.875rem">👯</div>
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink)">Friend Groups</div>
+        <div style="font-size:0.82rem;color:var(--ink-3);line-height:1.6">Stop the "idk, what do you want to do?" loop. One person books, everyone shows up happy.</div>
+      </div>
+      <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;border:1px solid rgba(0,0,0,0.07)">
+        <div style="font-size:2rem;margin-bottom:0.875rem">🎂</div>
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink)">Birthdays</div>
+        <div style="font-size:0.82rem;color:var(--ink-3);line-height:1.6">Plan a full birthday outing in minutes — tour, dinner, transport sorted.</div>
+      </div>
+      <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;border:1px solid rgba(0,0,0,0.07)">
+        <div style="font-size:2rem;margin-bottom:0.875rem">🧑‍💼</div>
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink)">Work Socials</div>
+        <div style="font-size:0.82rem;color:var(--ink-3);line-height:1.6">Team outings that don't feel like a team outing. Pick a vibe, book it, done.</div>
+      </div>
+      <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;border:1px solid rgba(0,0,0,0.07)">
+        <div style="font-size:2rem;margin-bottom:0.875rem">🧍</div>
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;color:var(--ink)">Solo Days</div>
+        <div style="font-size:0.82rem;color:var(--ink-3);line-height:1.6">Treating yourself is valid. PengYolo plans a perfect solo day in HK, no awkwardness.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" style="background:white">
+    <div class="section-label">How it works</div>
+    <div class="section-title">How a <span style="font-family:'Playfair Display',serif;font-weight:800;color:#D7000F">PengYolo</span> works</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h4>Browse & select</h4><p>Mix and match activities and restaurants across 18 HK districts.</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Set your day</h4><p>Pick the date and time. We'll handle all reservations and confirmations for everyone.</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Meet your local guide <span style="font-size:0.75rem;font-weight:400;color:var(--ink-3)">(optional)</span></h4><p>A community insider who knows the real stories behind every door — not a scripted tour operator.</p></div>
+      <div class="step"><div class="step-num">4</div><h4>Show up & explore</h4><p>Walk in like you planned everything yourself. Your date, friends, or crew will never know it took 10 minutes. Leave with a full stomach and new knowledge.</p></div>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="section" id="packages-section" style="background:var(--bg-2)">
+    <div class="section-label">Package Tiers</div>
+    <div class="section-title">2 ways to <span style="font-family:'Playfair Display',serif;font-weight:700;font-style:italic;color:#D7000F">Yolo</span></div>
+    <div class="section-sub">Both tiers feature exclusively small and family-owned businesses — your booking goes directly to an independent owner.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;max-width:900px;margin-left:auto;margin-right:auto">
+
+      <!-- UNGUIDED -->
+      <div class="pkg-card">
+        <div class="pkg-icon">🗺️</div>
+        <div class="pkg-name">Unguided</div>
+        <div class="pkg-desc">Explore at your own pace. We handle the curation — you handle the vibe.</div>
+        <ul class="pkg-features">
+          <li>Choose as many curated activities as you like</li>
+          <li>You decide how many places you want to eat</li>
+          <li>Dietary needs accommodated</li>
+          <li>Digital trail map with cultural backstory and significance for every place you visit</li>
+        </ul>
+        <div class="pkg-price" style="margin-top:auto">From HK$180 <span>/ person</span></div>
+        <button class="pkg-btn" onclick="showPage('browse')">Browse & Build →</button>
+      </div>
+
+      <!-- GUIDED -->
+      <div class="pkg-card popular">
+        <div class="popular-badge">Recommended</div>
+        <div class="pkg-icon">🧭</div>
+        <div class="pkg-name">Guided Tour</div>
+        <div class="pkg-desc">A private local guide takes you through the neighbourhood — deeper, richer, and more personal.</div>
+        <ul class="pkg-features">
+          <li>Private tour guide (2–6 hours)</li>
+          <li>1 curated activity included</li>
+          <li>4–7 GuideFong dining stops along the route</li>
+          <li>Traditional market deep-dive</li>
+          <li>Dietary needs accommodated</li>
+          <li>Digital trail map with cultural backstory and significance</li>
+        </ul>
+        <div class="pkg-price" style="margin-top:auto">From HK$480 <span>/ person</span></div>
+        <button class="pkg-btn primary" onclick="showPage('browse')">Book a Guide →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="mission">
+    <div>
+      <div class="mission-tag">🌿 Why PengYolo exists</div>
+      <h2>A broken market, <strong>fixed</strong></h2>
+      <p>Hong Kong has a decision fatigue problem — overwhelming choice means people do nothing. Meanwhile, small and family-owned businesses — restaurants, shops, studios, craft makers — compete ferociously for attention and lose out to big chains. PengYolo solves both sides: we make planning effortless for people, and we send real, recurring foot traffic to the independent businesses that deserve it most.</p>
+      <div class="mission-pillars">
+        <div class="pillar"><div class="pillar-icon">🏪</div><div><h5>Small & family-owned, always</h5><p>Every business on PengYolo is independently owned — restaurants, shops, studios, and more. No chains, no franchises, no exceptions.</p></div></div>
+        <div class="pillar"><div class="pillar-icon">🤝</div><div><h5>GuideFong × FSI partnership</h5><p>We work directly with GuideFong to spotlight minority-owned businesses and send them real bookings</p></div></div>
+        <div class="pillar"><div class="pillar-icon">⚡</div><div><h5>Decision fatigue, solved</h5><p>One platform, four steps, 18 districts — the whole day sorted in under 10 minutes</p></div></div>
+      </div>
+    </div>
+    <div class="mission-cta">
+      <h3>Think GuideFong meets Expedia</h3>
+      <p>We're building the platform that connects curious people with the small businesses that make Hong Kong worth exploring. Every booking is a vote for an independent owner over a chain.</p>
+      <button class="mission-cta-btn" onclick="showPage('browse')">Start Planning →</button>
+      <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:1rem">Minimum 48h advance booking. Cancellable up to 24h before.</div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section" style="background:white">
+    <div class="section-label">Reviews</div>
+    <div class="section-title">What people are <strong>saying</strong></div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Jordan Nepal Quarter tour blew my mind. Our guide took us to Reeti Riwaz Griha where Chef Kamala made momos right in front of us. I've lived in HK 5 years and had no idea this world existed."</p>
+        <div class="review-author"><div class="review-av">SL</div><div><div class="review-name">Sophie L.</div><div class="review-meta">Trail + Table · 1 week ago</div></div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Kamal Sweets Corner was the highlight — nearly 30 years of history in that tiny stall in Chung King. The guide knew the owner personally and we got the full family story over samosas."</p>
+        <div class="review-author"><div class="review-av">MK</div><div><div class="review-name">Marcus K.</div><div class="review-meta">Indian Spice Walk · 3 weeks ago</div></div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Booked the Grand Immersion for our team offsite. Kowloon City Thai streets, Kampoeng Chandra for lunch, Tree of Life in the afternoon. Everyone said it was the best work event we've ever done."</p>
+        <div class="review-author"><div class="review-av">RP</div><div><div class="review-name">Rachel P.</div><div class="review-meta">Grand Immersion · 2 weeks ago</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">PengYolo</div>
+      <div class="footer-desc">One booking. Full day. 18 districts. We work exclusively with small and family-owned businesses — restaurants, shops, studios, and more — partnering with GuideFong (街坊商店) to spotlight minority-owned businesses across HK.</div>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <a onclick="showPage('browse')">Plan</a>
+      <a onclick="scrollToPkgs()">Packages & Pricing</a>
+      <a href="https://guidefong.org/directory" target="_blank">GuideFong Directory</a>
+      <a>Gift a Tour</a>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <a>About PengYolo</a>
+      <a href="https://guidefong.org/list-business" target="_blank">Become a Partner</a>
+      <a>Press</a>
+      <a>Careers</a>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <a>Help Centre</a>
+      <a>Cancellation Policy</a>
+      <a>Contact Us</a>
+      <a>Privacy Policy</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">© 2025 PengYolo · In collaboration with <a href="https://guidefong.org" target="_blank">GuideFong 街坊商店</a> · A <a href="https://www.shared-impact.com" target="_blank">Foundation for Shared Impact</a> initiative</div>
+
+</div><!-- /home -->
+
+
+<!-- ══════════════════════════════════
+     BROWSE PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-browse">
+  <div class="browse-layout">
+    <div class="browse-sidebar">
+      <div class="sidebar-title">Filters</div>
+      <div class="filter-section">
+        <div class="filter-label">District</div>
+        <span class="chip active" onclick="toggleChip(this)">All</span>
+        <span class="chip" onclick="toggleChip(this)">HK Central</span>
+        <span class="chip" onclick="toggleChip(this)">Wan Chai</span>
+        <span class="chip" onclick="toggleChip(this)">TST</span>
+        <span class="chip" onclick="toggleChip(this)">Causeway Bay</span>
+        <span class="chip" onclick="toggleChip(this)">Sai Kung</span>
+        <span class="chip" onclick="toggleChip(this)">Lantau</span>
+        <span class="chip" onclick="toggleChip(this)">Kowloon</span>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Vibe</div>
+        <span class="chip" onclick="toggleChip(this)">Romantic 🌸</span>
+        <span class="chip" onclick="toggleChip(this)">Girls' Day 👯</span>
+        <span class="chip" onclick="toggleChip(this)">Crew Hang 🤙</span>
+        <span class="chip" onclick="toggleChip(this)">👨‍👩‍👧 Family</span>
+        <span class="chip" onclick="toggleChip(this)">🤝 Team</span>
+        <span class="chip" onclick="toggleChip(this)">🎂 Birthday</span>
+        <span class="chip" onclick="toggleChip(this)">🙋 Solo</span>
+        <span class="chip" onclick="toggleChip(this)">Adventurous 🧗</span>
+        <span class="chip" onclick="toggleChip(this)">Cosy ☕</span>
+        <span class="chip" onclick="toggleChip(this)">Luxury ✨</span>
+        <span class="chip" onclick="toggleChip(this)">Foodie 🍜</span>
+        <span class="chip" onclick="toggleChip(this)">Scenic 🌆</span>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Date</div>
+        <input type="date" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:0.8rem;color:var(--ink);background:white">
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Budget (per person)</div>
+        <input type="range" min="200" max="1500" value="800" step="50" style="width:100%;accent-color:#D7000F;margin-bottom:4px" oninput="document.getElementById('price-out').textContent='HK$'+this.value">
+        <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--ink-3)"><span>HK$200</span><span id="price-out">HK$800</span></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Dietary</div>
+        <span class="chip" onclick="toggleChip(this)">Halal</span>
+        <span class="chip" onclick="toggleChip(this)">Vegetarian</span>
+        <span class="chip" onclick="toggleChip(this)">Vegan</span>
+      </div>
+    </div>
+
+    <div class="browse-main">
+      <div class="browse-header">
+        <div><h2>Build Your Tour</h2><p id="browse-subtitle">Choose your activities, then pick where to eat</p></div>
+        <select class="sort-sel"><option>Most Popular</option><option>Price: Low–High</option><option>Highest Rated</option></select>
+      </div>
+
+
+      <div class="tier-row">
+        <div class="tier-row-label">Package Tier</div>
+        <div class="tier-pills">
+          <div class="tier-pill active" onclick="selectTier(1,this)">🗺️ Unguided</div>
+          <div class="tier-pill" onclick="selectTier(2,this)">🧭 Guided Tour</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-btn-activities" onclick="switchTab(this,'activities')">🎯 Activities</button>
+        <button class="tab" id="tab-btn-dining" onclick="switchTab(this,'dining')">🍽️ Dining</button>
+        <button class="tab" id="tab-btn-tours" onclick="switchTab(this,'tours')" style="display:none">🧭 Guided Tours</button>
+      </div>
+
+      <div id="tab-activities" class="cards-grid"></div>
+      <div id="tab-tours" class="cards-grid" style="display:none"></div>
+      <div id="tab-dining" class="cards-grid" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- BOOKING BAR -->
+  <div class="booking-bar" id="booking-bar">
+    <div class="people-ctrl">
+      <div class="people-ctrl-label">People</div>
+      <div class="people-btns">
+        <button class="people-btn" onclick="changePeople(-1)">−</button>
+        <span class="people-count" id="people-count">2</span>
+        <button class="people-btn" onclick="changePeople(1)">+</button>
+      </div>
+      <div class="people-sub" id="people-label">couple</div>
+    </div>
+    <div class="bar-slots">
+      <div class="bar-slot" id="slot-tour">
+        <div class="bar-slot-icon">🎯</div>
+        <div><span class="bar-slot-label">Activities</span><div class="bar-slot-name" id="slot-tour-name">Select activities</div></div>
+      </div>
+      <div class="bar-slot" id="slot-dining">
+        <div class="bar-slot-icon">🍽️</div>
+        <div><span class="bar-slot-label">Dining</span><div class="bar-slot-name" id="slot-dining-name">Select a restaurant</div></div>
+      </div>
+      <div class="bar-slot" id="slot-transport" style="display:none">
+        <div class="bar-slot-icon">🚗</div>
+        <div><span class="bar-slot-label">Transport</span><div class="bar-slot-name">Included · Tier III</div></div>
+      </div>
+    </div>
+    <div class="bar-total">
+      <div class="bar-total-label">Total <span id="bar-pp" style="font-size:0.6rem;color:var(--ink-3)"></span></div>
+      <div class="bar-total-price" id="bar-price">HK$0</div>
+    </div>
+    <button class="bar-cta" id="bar-cta" disabled onclick="goCheckout()">Review →</button>
+    <button class="bar-save" onclick="showToast('💛 Saved to wishlist!')">♡</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     CHECKOUT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div class="checkout-wrap">
+    <button class="checkout-back" onclick="showPage('browse')">← Back</button>
+    <div class="checkout-title">Confirm Your Booking</div>
+    <div class="checkout-grid">
+      <div>
+        <div class="login-gate" id="login-gate">
+          <span style="font-size:1.75rem">🔐</span>
+          <div style="flex:1"><h4>Log in to confirm</h4><p>Create a free account to manage bookings.</p></div>
+          <button class="btn-solid" onclick="openAuth('login')">Log In</button>
+        </div>
+        <div class="co-section">
+          <h3>Date & Time</h3>
+          <div class="form-row three">
+            <div class="field"><label>Date</label><input type="date" id="date-input"></div>
+            <div class="field"><label>Start Time</label><select><option>9:00 AM</option><option>2:00 PM</option><option selected>6:00 PM</option></select></div>
+            <div class="field"><label>Group Size</label><input type="text" id="co-group" readonly></div>
+          </div>
+        </div>
+        <div class="co-section">
+          <h3>Preferences</h3>
+          <div class="form-row">
+            <div class="field"><label>Dietary Requirements</label><select><option>No restrictions</option><option>Vegetarian</option><option>Vegan</option><option>Halal</option></select></div>
+            <div class="field"><label>Language</label><select><option>English</option><option>Cantonese</option><option>Mandarin</option></select></div>
+          </div>
+          <div class="field" style="margin-top:0.875rem"><label>Notes for your guide</label><textarea placeholder="Accessibility needs, interests, occasion..."></textarea></div>
+        </div>
+        <button class="co-confirm-btn" onclick="confirmBooking()">Confirm & Book ✦</button>
+      </div>
+      <div>
+        <div class="order-card">
+          <h3>Your Package</h3>
+          <div id="order-items"></div>
+          <div id="order-total"></div>
+          <div class="order-note">🌿 Your booking supports minority-owned businesses on the <a href="https://guidefong.org/directory" target="_blank">GuideFong Directory</a>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     CONFIRM PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-confirm">
+  <div class="confirm-wrap">
+    <div class="confirm-icon">🎉</div>
+    <h2>You're going wandering!</h2>
+    <p>Your PengYolo tour is booked. Your guide will reach out 24h before with a meeting point and what to expect.</p>
+    <div class="confirm-card">
+      <div class="confirm-row"><span>Tour</span><span id="cf-tour">—</span></div>
+      <div class="confirm-row"><span>Dining</span><span id="cf-dining">—</span></div>
+      <div class="confirm-row"><span>Date</span><span id="cf-date">—</span></div>
+      <div class="confirm-row"><span>Group</span><span id="cf-group">—</span></div>
+      <div class="confirm-row"><span>Total</span><span id="cf-total">—</span></div>
+    </div>
+    <div class="confirm-btns">
+      <button class="hero-btn-primary" onclick="showPage('home')">Back to Home</button>
+      <button class="hero-btn-secondary" onclick="showPage('browse')">Book Another</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── STATE ──
+const state = { tier: 1, selected: { tour: null, dining: null, tours: [], dinings: [] }, tab: 'activities', people: 2 };
+
+// ── DATA ──
+const tours = [
+  { id:'t1', name:'Curiouslyoga', district:'Hong Kong', duration:'1.5 hrs', price:180, rating:4.8, reviews:96, emoji:'🧘', cat:'c-india', tag:'Yoga · Pranayama · Meditation', description:'Finding your inner balance — yoga, pranayama, and meditation. Community-driven classes cultivating body-mind-soul growth.', link:'https://guidefong.org/directory/Curiouslyoga', img:'Curiouslyoga .jpg' },
+  { id:'t2', name:'Gowld Art Centre', district:'Kowloon', duration:'2 hrs', price:150, rating:4.8, reviews:42, emoji:'🎨', cat:'c-indo', tag:'Workshop', description:'A collaborative space for learning and sharing — master various crafts in hands-on workshops.', link:'https://guidefong.org/directory/Gowld-Art-Centre', img:'Gowld Art Centre.jpg' },
+  { id:'t3', name:'Standout Performance', district:'Hong Kong', duration:'1.5 hrs', price:200, rating:4.9, reviews:58, emoji:'🤸', cat:'c-india', tag:'Gymnastics', description:'Fitness, wellness, and creativity through gymnastics. Over 20 years of experience in an inclusive environment.', link:'https://guidefong.org/directory/Standout-Performance', img:'Standout Performance .jpeg' },
+  { id:'t4', name:'Yogaholic Studio', district:'Hong Kong', duration:'1 hr', price:160, rating:4.7, reviews:73, emoji:'🕊️', cat:'c-nepal', tag:'Mindfulness', description:'A sanctuary for stress relief and self-healing through mindfulness, meditation, and creative workshops.', link:'https://guidefong.org/directory/Yogaholic-Studio', img:'Yogaholic Studio.jpeg' },
+  { id:'t5', name:'Kabaddi United HK', district:'Kowloon', duration:'2 hrs', price:120, rating:4.9, reviews:47, emoji:'🏃', cat:'c-india', tag:'Sports', description:'Cultural integration through kabaddi — learn and play the traditional South Asian team sport.', link:'https://guidefong.org/directory/Kabaddi-United-Hong-Kong', img:'Kabaddi United .jpg' },
+];
+
+const dining = [
+  { id:'d1', name:'Reeti Riwaz Griha', district:'Jordan', type:'Nepalese', price:180, rating:4.9, reviews:143, emoji:'🥟', cat:'c-nepal', tag:'Nepalese', description:'Authentic Nepalese restaurant offering street food made with fresh ingredients. Chef Kamala Rai\'s signature momos and snacks.', link:'https://guidefong.org/directory/Reeti-Riwaz-Griha', img:'Reeti Riwaz Griha.jpeg' },
+  { id:'d2', name:'Kampoeng Indonesia Restaurant', district:'Wan Chai', type:'Indonesian · Halal', price:160, rating:4.8, reviews:194, emoji:'🥘', cat:'c-indo', tag:'Indonesian · Halal', description:'Authentic Indonesian flavours — Nasi Goreng, Rendang, Satay, and Gado-Gado.', link:'https://guidefong.org/directory/Kampoeng-Indonesia-Restaurant', img:'Kampoeng Indonesia Restaurant.jpeg' },
+  { id:'d3', name:'Kin Kao', district:'HK Island', type:'Thai · Casual', price:130, rating:4.8, reviews:541, emoji:'🍚', cat:'c-thai', tag:'Thai', description:'Authentic Thai comfort — pork knuckle rice and bold noodles. Over six years strong.', link:'https://guidefong.org/directory/Kin-Kao', img:'KinKaoWanchai1.JPG' },
+  { id:'d4', name:'Curry King Indian Restaurant', district:'Kowloon City', type:'North Indian', price:180, rating:4.9, reviews:302, emoji:'👑', cat:'c-india', tag:'Est. 1922', description:'Family-operated Pakistani establishment since 1922 serving authentic North Indian curries and traditional breads.', link:'https://guidefong.org/directory/Curry-King-Indian-Restaurant', img:'Curry King Indian Restaurant.webp' },
+  { id:'d5', name:'Kamal Sweets Corner', district:'Chung King, TST', type:'Indian · Street Food', price:90, rating:4.9, reviews:387, emoji:'🍬', cat:'c-india', tag:'Indian · Since 1996', description:'Authentic Indian fast food and traditional sweets since 1996 — samosas, gulab jamuns, and barfis.', link:'https://guidefong.org/directory/Kamal-Sweets-Corner', img:'Kamal Sweets Corner.jpeg' },
+];
+
+const guidedTours = [
+  { id:'g1', name:'Jordan Nepali Quarter Walk', district:'Jordan, Kowloon', duration:'2.5 hrs', price:280, rating:4.9, reviews:187, emoji:'🏔️', cat:'c-nepal', tag:'Nepal Trail', description:'Explore HK\'s Nepali community — temples, spice stalls, and community stories.' },
+  { id:'g2', name:'Chung King Mansion Spice Walk', district:'Tsim Sha Tsui', duration:'2 hrs', price:260, rating:4.8, reviews:245, emoji:'🪔', cat:'c-india', tag:'India Trail', description:'Navigate the legendary Chung King Mansion — Indian goods, halal food floors, decades of stories.' },
+  { id:'g3', name:'Kowloon City Little Thai Area', district:'Kowloon City', duration:'2 hrs', price:260, rating:4.9, reviews:312, emoji:'🛕', cat:'c-thai', tag:'Thai Trail', description:'HK\'s own Bangkok district — Thai grocery markets, Buddhist shrines, and hidden street food.' },
+  { id:'g4', name:'Indonesian Village Deep Dive', district:'Wan Chai / TST', duration:'2.5 hrs', price:300, rating:4.8, reviews:98, emoji:'🌴', cat:'c-indo', tag:'Indonesia Trail', description:'Discover HK\'s Indonesian domestic worker communities and the food that connects them to home.' },
+  { id:'g5', name:'Tree of Life Spiritual Walk', district:'Sham Shui Po', duration:'2 hrs', price:240, rating:4.7, reviews:76, emoji:'🪬', cat:'c-nepal', tag:'Spiritual Trail', description:'Artisan workshops, spiritual artifact stores, and meet "Papa" — keeper of Tibetan singing bowls.' },
+  { id:'g6', name:'Grand Multi-Culture Tour', district:'Jordan → TST → Kowloon City', duration:'6 hrs', price:680, rating:5.0, reviews:54, emoji:'🌏', cat:'c-indo', tag:'Grand Tour', description:'Three neighbourhoods, three cultures, two dining stops — the full PengYolo experience.' },
+];
+
+const TRANSPORT = 350;
+const TIER_NAMES = ['','Trail Walk','Trail + Table','Grand Immersion'];
+
+// ── RENDER ──
+function renderCards() {
+  document.getElementById('tab-activities').innerHTML = tours.map(t => cardHTML(t,'tour')).join('');
+  document.getElementById('tab-tours').innerHTML = guidedTours.map(t => cardHTML(t,'tour')).join('');
+  document.getElementById('tab-dining').innerHTML = dining.map(d => cardHTML(d,'dining')).join('');
+}
+
+function cardHTML(item, type) {
+  const isUnguided = state.tier === 1;
+  const sel = isUnguided
+    ? (type === 'tour' ? state.selected.tours : state.selected.dinings).some(x => x.id === item.id)
+    : state.selected[type]?.id === item.id;
+  const n = state.people;
+  const price = item.price > 0
+    ? `HK$${item.price}<span> / person</span>`
+    : `<span style="color:var(--green);font-size:0.8rem">Free Entry</span>`;
+  return `
+  <div class="card${sel?' selected':''}" onclick="selectItem('${type}','${item.id}')">
+    <div class="card-thumb ${item.cat}" ${item.img ? `style="background-image:url('${encodeURI(item.img)}');background-size:cover;background-position:center"` : ''}>
+      ${item.img ? '' : `<span>${item.emoji}</span>`}
+      <div class="card-tag">${item.tag}</div>
+    </div>
+    <div class="card-body">
+      <h4>${item.name}</h4>
+      <p>${item.description}</p>
+      <div class="card-meta">📍 ${item.district}${item.duration ? ' · ⏱ ' + item.duration : ''}</div>
+      <div class="card-footer">
+        <div class="card-price">${price}</div>
+        <div class="card-rating"><strong>${item.rating}</strong> ★ (${item.reviews})</div>
+      </div>
+      ${isUnguided ? `<button class="card-book-btn" onclick="event.stopPropagation();selectItem('${type}','${item.id}')">${sel ? '✓ Added' : '+ Add'}</button>` : `<button class="card-book-btn" onclick="event.stopPropagation();bookSolo('${type}','${item.id}')">Book alone →</button>`}
+    </div>
+  </div>`;
+}
+
+function selectItem(type, id) {
+  const list = type === 'tour' ? (state.tier === 1 ? tours : guidedTours) : dining;
+  const item = list.find(x => x.id === id);
+  if (state.tier === 1) {
+    const arr = type === 'tour' ? state.selected.tours : state.selected.dinings;
+    const idx = arr.findIndex(x => x.id === id);
+    if (idx >= 0) arr.splice(idx, 1); else arr.push(item);
+  } else {
+    state.selected[type] = state.selected[type]?.id === id ? null : item;
+  }
+  renderCards(); updateBar();
+}
+
+function bookSolo(type, id) {
+  const list = type === 'tour' ? guidedTours : dining;
+  state.selected.tour = type === 'tour' ? list.find(x=>x.id===id) : null;
+  state.selected.dining = type === 'dining' ? list.find(x=>x.id===id) : null;
+  renderCards(); updateBar(); goCheckout();
+}
+
+function updateBar() {
+  const n = state.people;
+  const tSlot = document.getElementById('slot-tour');
+  const dSlot = document.getElementById('slot-dining');
+  let total = 0;
+  let hasAny = false;
+
+  if (state.tier === 1) {
+    const ts = state.selected.tours;
+    const ds = state.selected.dinings;
+    document.getElementById('slot-tour-name').textContent = ts.length ? `${ts.length} activit${ts.length===1?'y':'ies'} selected` : 'Select activities';
+    document.getElementById('slot-dining-name').textContent = ds.length ? `${ds.length} place${ds.length===1?'':'s'} selected` : 'Select dining';
+    tSlot.classList.toggle('filled', ts.length > 0);
+    dSlot.classList.toggle('filled', ds.length > 0);
+    ts.forEach(t => total += t.price * n);
+    ds.forEach(d => total += d.price * n);
+    hasAny = ts.length > 0 || ds.length > 0;
+  } else {
+    const { tour, dining: d } = state.selected;
+    document.getElementById('slot-tour-name').textContent = tour ? tour.name : 'Select a tour';
+    document.getElementById('slot-dining-name').textContent = d ? d.name : 'Included';
+    tSlot.classList.toggle('filled', !!tour);
+    dSlot.classList.toggle('filled', !!d);
+    if (tour) total += tour.price * n;
+    if (d) total += d.price * n;
+    if (state.tier === 3 && tour && d) total += TRANSPORT;
+    hasAny = !!tour || !!d;
+  }
+
+  document.getElementById('bar-price').textContent = total > 0 ? 'HK$'+total : 'HK$0';
+  const pp = total > 0 ? `· HK$${Math.round(total/n)}pp` : '';
+  document.getElementById('bar-pp').textContent = pp;
+  const cta = document.getElementById('bar-cta');
+  cta.disabled = !hasAny;
+  cta.textContent = 'Review →';
+  document.getElementById('booking-bar').classList.add('visible');
+  document.getElementById('slot-transport').style.display = state.tier === 3 ? 'flex' : 'none';
+}
+
+function switchTab(el, tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  state.tab = tab;
+  document.getElementById('tab-activities').style.display = tab === 'activities' ? 'grid' : 'none';
+  document.getElementById('tab-tours').style.display = tab === 'tours' ? 'grid' : 'none';
+  document.getElementById('tab-dining').style.display = tab === 'dining' ? 'grid' : 'none';
+}
+
+function selectTier(tier, el) {
+  state.tier = tier;
+  state.selected = { tour: null, dining: null, tours: [], dinings: [] };
+  document.querySelectorAll('.tier-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const isGuided = tier === 2;
+  document.getElementById('tab-btn-activities').style.display = isGuided ? 'none' : '';
+  document.getElementById('tab-btn-tours').style.display = isGuided ? '' : 'none';
+  document.getElementById('tab-btn-dining').style.display = isGuided ? 'none' : '';
+  document.getElementById('browse-subtitle').textContent = isGuided
+    ? 'Select a guided tour — dining is included'
+    : 'Choose your activities, then pick where to eat';
+  const defaultTab = isGuided ? 'tours' : 'activities';
+  const defaultBtn = document.getElementById('tab-btn-' + defaultTab);
+  switchTab(defaultBtn, defaultTab);
+  renderCards(); updateBar();
+}
+
+function changePeople(d) {
+  state.people = Math.max(1, Math.min(20, state.people + d));
+  document.getElementById('people-count').textContent = state.people;
+  const labels = {1:'solo',2:'couple',3:'trio',4:'group of 4'};
+  document.getElementById('people-label').textContent = labels[state.people] || `group of ${state.people}`;
+  renderCards(); updateBar();
+}
+
+function setMode(el) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleChip(el) { el.classList.toggle('active'); }
+
+// ── NAV ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+}
+function scrollToPkgs() {
+  showPage('home');
+  setTimeout(() => document.getElementById('packages-section').scrollIntoView({behavior:'smooth'}), 100);
+}
+
+// ── CHECKOUT ──
+function goCheckout() {
+  const n = state.people;
+  const group = n===1?'Solo':n===2?'2 people':`${n} people`;
+  const badge = `<div class="tier-pill-badge" style="background:${['','#FFF5F5','#F5F5F5','#F0F7F3'][state.tier]};color:${['','#D7000F','#333','#2E7D52'][state.tier]}">${['','Tier I','Tier II','Tier III'][state.tier]} — ${TIER_NAMES[state.tier]}</div>`;
+  let items = badge;
+  let total = 0;
+
+  if (state.tier === 1) {
+    const ts = state.selected.tours;
+    const ds = state.selected.dinings;
+    if (!ts.length && !ds.length) return;
+    ts.forEach(t => { const p = t.price * n; total += p; items += `<div class="order-item"><div class="order-item-icon">${t.emoji}</div><div class="order-item-info"><h5>${t.name}</h5><p>${t.district} · ${group}</p></div><div class="order-item-price">HK$${p}</div></div>`; });
+    ds.forEach(d => { const p = d.price * n; total += p; items += `<div class="order-item"><div class="order-item-icon">${d.emoji}</div><div class="order-item-info"><h5>${d.name}</h5><p>${d.district} · ${d.type}</p></div><div class="order-item-price">${d.price>0?'HK$'+p:'Free'}</div></div>`; });
+  } else {
+    const { tour, dining: d } = state.selected;
+    if (!tour && !d) return;
+    if (tour) { const p = tour.price * n; total += p; items += `<div class="order-item"><div class="order-item-icon">${tour.emoji}</div><div class="order-item-info"><h5>${tour.name}</h5><p>${tour.district} · ${group}</p></div><div class="order-item-price">HK$${p}</div></div>`; }
+    if (d) { const p = d.price * n; total += p; items += `<div class="order-item"><div class="order-item-icon">${d.emoji}</div><div class="order-item-info"><h5>${d.name}</h5><p>${d.district} · ${d.type}</p></div><div class="order-item-price">${d.price>0?'HK$'+p:'Free'}</div></div>`; }
+    if (state.tier===3 && tour && d) { total += TRANSPORT; items += `<div class="order-item"><div class="order-item-icon">🚗</div><div class="order-item-info"><h5>Private Transport</h5><p>Door-to-door between venues</p></div><div class="order-item-price">HK$${TRANSPORT}</div></div>`; }
+  }
+
+  document.getElementById('order-items').innerHTML = items;
+  document.getElementById('order-total').innerHTML = `<div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--ink-3);margin-bottom:4px;padding-top:8px"><span>Per person</span><span>HK$${Math.round(total/n)}</span></div><div class="order-total"><span>Total (${group})</span><span>HK$${total}</span></div>`;
+
+  const today = new Date(); today.setDate(today.getDate()+2);
+  document.getElementById('date-input').min = today.toISOString().split('T')[0];
+  document.getElementById('date-input').value = '';
+  document.getElementById('co-group').value = group;
+  document.getElementById('login-gate').style.display = isLoggedIn() ? 'none' : 'flex';
+  showPage('checkout');
+}
+
+function confirmBooking() {
+  const dateVal = document.getElementById('date-input').value;
+  if (!dateVal) { showToast('Please pick a date!'); return; }
+  const n = state.people;
+  const group = n===1?'Solo':n===2?'2 people':`${n} people`;
+  let total = 0;
+  if (state.tier === 1) {
+    state.selected.tours.forEach(t => total += t.price * n);
+    state.selected.dinings.forEach(d => total += d.price * n);
+    document.getElementById('cf-tour').textContent = state.selected.tours.map(t => t.name).join(', ') || 'None';
+    document.getElementById('cf-dining').textContent = state.selected.dinings.map(d => d.name).join(', ') || 'None';
+  } else {
+    const { tour, dining: d } = state.selected;
+    total = (tour?tour.price*n:0) + (d?d.price*n:0) + (state.tier===3&&tour&&d?TRANSPORT:0);
+    document.getElementById('cf-tour').textContent = tour ? tour.name : 'None';
+    document.getElementById('cf-dining').textContent = d ? d.name : 'Included';
+  }
+  document.getElementById('cf-date').textContent = dateVal;
+  document.getElementById('cf-group').textContent = group;
+  document.getElementById('cf-total').textContent = 'HK$'+total;
+  state.selected = { tour: null, dining: null, tours: [], dinings: [] };
+  renderCards(); updateBar();
+  document.getElementById('booking-bar').classList.remove('visible');
+  showPage('confirm');
+}
+
+// ── AUTH ──
+let _cb = null;
+let _users = JSON.parse(localStorage.getItem('py_users')||'{}');
+let _session = localStorage.getItem('py_session')||null;
+
+function isLoggedIn() { return !!_session && !!_users[_session]; }
+
+function openAuth(tab, cb) {
+  _cb = cb||null;
+  document.getElementById('auth-overlay').classList.add('open');
+  switchAuthTab(document.querySelector(tab==='register'?'.auth-tab:last-child':'.auth-tab:first-child'), tab);
+}
+function closeAuth() { document.getElementById('auth-overlay').classList.remove('open'); }
+function switchAuthTab(el, tab) {
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('form-login').style.display = tab==='login'?'flex':'none';
+  document.getElementById('form-reg').style.display = tab==='register'?'flex':'none';
+}
+function doLogin() {
+  const e = document.getElementById('l-email').value.trim();
+  const p = document.getElementById('l-pw').value;
+  const err = document.getElementById('l-err');
+  if (!e||!p) { err.textContent='Please fill in all fields.'; return; }
+  if (!_users[e]||_users[e].pw!==p) { err.textContent='Incorrect email or password.'; return; }
+  err.textContent=''; _session=e; localStorage.setItem('py_session',e);
+  closeAuth(); renderAuthArea(); if(_cb){_cb();_cb=null;}
+  showToast('Welcome back, '+_users[e].name+'!');
+}
+function doRegister() {
+  const n=document.getElementById('r-name').value.trim();
+  const e=document.getElementById('r-email').value.trim();
+  const p=document.getElementById('r-pw').value;
+  const err=document.getElementById('r-err');
+  if(!n||!e||!p){err.textContent='Please fill in all fields.';return;}
+  if(_users[e]){err.textContent='Account already exists.';return;}
+  if(p.length<6){err.textContent='Password must be 6+ characters.';return;}
+  _users[e]={name:n,pw:p}; localStorage.setItem('py_users',JSON.stringify(_users));
+  _session=e; localStorage.setItem('py_session',e); err.textContent='';
+  closeAuth(); renderAuthArea(); if(_cb){_cb();_cb=null;}
+  showToast('Welcome to PengYolo, '+n+'! 🌿');
+}
+function doLogout() {
+  _session=null; localStorage.removeItem('py_session');
+  renderAuthArea(); showToast('Logged out. See you soon!');
+}
+function renderAuthArea() {
+  const area = document.getElementById('auth-area');
+  if (isLoggedIn()) {
+    const u = _users[_session];
+    const ini = u.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    area.innerHTML = `<div class="nav-user-wrapper"><button class="nav-avatar" onclick="toggleUserMenu()">${ini}</button><div class="nav-user-menu" id="user-menu"><div class="nav-user-name">${u.name}</div><button class="nav-menu-item" onclick="showPage('browse');toggleUserMenu()">Plan</button><button class="nav-menu-item danger" onclick="doLogout();toggleUserMenu()">Log Out</button></div></div>`;
+  } else {
+    area.innerHTML = `<button class="btn-ghost" onclick="openAuth('login')">Log In</button><button class="btn-solid" onclick="openAuth('register')">Sign Up</button>`;
+  }
+}
+function toggleUserMenu() { document.getElementById('user-menu')?.classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const w = document.querySelector('.nav-user-wrapper');
+  const m = document.getElementById('user-menu');
+  if (m && w && !w.contains(e.target)) m.classList.remove('open');
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ── INIT ──
+renderCards();
+updateBar();
+renderAuthArea();
+
+
+
+// ─── COMPATIBILITY SHIM ─────────────────────────────────
+// Bridge index.html's auth/data expectations to pengyolo's system
+function getCurrentUser() {
+  if (typeof _session !== 'undefined' && _session && typeof _users !== 'undefined') {
+    const u = _users[_session];
+    if (u) return { email: _session, name: u.name };
+  }
+  return null;
+}
+Object.defineProperty(window, 'currentUser', { get: getCurrentUser });
+
+// Bridge activity/food data references used by explore bookFromPost
+if (typeof activities === 'undefined') {
+  try { Object.defineProperty(window, 'activities', { get: () => typeof tours !== 'undefined' ? tours : [] }); } catch(e){}
+}
+if (typeof foods === 'undefined') {
+  try { Object.defineProperty(window, 'foods', { get: () => typeof dining !== 'undefined' ? dining : [] }); } catch(e){}
+}
+
+// Bridge openAuthModal → pengyolo's openAuth
+function openAuthModal(tab, cb) {
+  if (typeof openAuth === 'function') openAuth(tab, cb);
+}
+
+// Bridge isLoggedIn for index.html code that calls it
+if (typeof isLoggedIn === 'undefined') {
+  window.isLoggedIn = function() {
+    return typeof _session !== 'undefined' && !!_session;
+  };
+}
+
+// Bridge showToast for garden
+if (typeof showGardenToast === 'undefined') {
+  window.showGardenToast = function(msg) {
+    const t = document.getElementById('garden-toast');
+    if (!t) { if(typeof showToast==='function') showToast(msg); return; }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove('show'), 2800);
+  };
+}
+// ─────────────────────────────────────────────────────────
+
+// ─── EXPLORE ───
+const EXPLORE_CATS = ['All', 'Activities 🎯', 'Dining 🍜'];
+
+const EXPLORE_POSTS = [
+  { id:1, type:'photo', emoji:'🧘', bg:'linear-gradient(135deg,#4A2728,#8B4513)', emojiColor:'#FFD700', h:260,
+    img:'Curiouslyoga .jpg',
+    author:'curiouslyoga', authorColor:'#8B4513', avatar:'CY', date:'GuideFong Partner',
+    title:'Curiouslyoga — Finding Your Inner Balance', rating:5,
+    text:'Yoga, pranayama, and meditation classes in Hong Kong. A community-driven organisation cultivating body-mind-soul growth through ancient techniques and modern science. Impact across 5 countries and 400+ participants.',
+    tags:['Yoga','Pranayama','Meditation','Wellness'], venue:'Curiouslyoga · Hong Kong', likes:842,
+    comments:[{a:'sarah_hk',t:'Best yoga class in HK!'},{a:'zenvibes',t:'The pranayama sessions changed my life'}],
+    category:'Activities 🎯', linkedActivity:'t1', linkedFood:null },
+
+  { id:2, type:'photo', emoji:'🎨', bg:'linear-gradient(135deg,#2E1A47,#6A1B9A)', emojiColor:'#E1BEE7', h:280,
+    img:'Gowld Art Centre.jpg',
+    author:'gowldart', authorColor:'#6A1B9A', avatar:'GA', date:'GuideFong Partner',
+    title:'Gowld Art Centre — Master Various Crafts', rating:5,
+    text:'A collaborative space dedicated to learning, sharing, and working together to achieve mastery in various crafts. Hands-on workshops for all skill levels in a creative and welcoming environment.',
+    tags:['Workshop','Art','Crafts','Creative'], venue:'Gowld Art Centre · Kowloon', likes:421,
+    comments:[{a:'jess.hk',t:'The workshops are so much fun!'},{a:'artlover',t:'Left with something I actually made 🎉'}],
+    category:'Activities 🎯', linkedActivity:'t2', linkedFood:null },
+
+  { id:3, type:'photo', emoji:'🤸', bg:'linear-gradient(135deg,#1B3A4B,#2E7D52)', emojiColor:'#A5D6A7', h:300,
+    img:'Standout Performance .jpeg',
+    author:'standoutperformance', authorColor:'#2E7D52', avatar:'SP', date:'GuideFong Partner',
+    title:'Standout Performance — Fitness Through Gymnastics', rating:5,
+    text:'Founded by former professional dancer Nail Siraziev. Over 20 years promoting fitness, wellness, and creativity through gymnastics. Proper body function and healthy habits in an inclusive environment for all ages.',
+    tags:['Gymnastics','Fitness','Wellness','Kids'], venue:'Standout Performance · Hong Kong', likes:581,
+    comments:[{a:'fitfam_hk',t:'My kids absolutely love it here'},{a:'gymnast.life',t:'Nail is an incredible coach'}],
+    category:'Activities 🎯', linkedActivity:'t3', linkedFood:null },
+
+  { id:4, type:'photo', emoji:'🕊️', bg:'linear-gradient(135deg,#F3E5F5,#CE93D8)', emojiColor:'#4A148C', h:240,
+    img:'Yogaholic Studio.jpeg',
+    author:'yogaholicstudio', authorColor:'#9C27B0', avatar:'YS', date:'GuideFong Partner',
+    title:'Yogaholic Studio — A Sanctuary for Self-Healing', rating:5,
+    text:'A sanctuary for stress relief and self-healing through mindfulness activities, meditation, and creative workshops. Escape Hong Kong\'s fast pace and find your calm.',
+    tags:['Mindfulness','Meditation','Wellness','SelfCare'], venue:'Yogaholic Studio · Hong Kong', likes:445,
+    comments:[{a:'calm.hk',t:'My weekly reset — love this place'},{a:'amelia.w',t:'The creative workshops are a nice surprise'}],
+    category:'Activities 🎯', linkedActivity:'t4', linkedFood:null },
+
+  { id:5, type:'photo', emoji:'🏃', bg:'linear-gradient(135deg,#0D47A1,#1976D2)', emojiColor:'#BBDEFB', h:290,
+    img:'Kabaddi United .jpg',
+    author:'kabaddiunitedhk', authorColor:'#1976D2', avatar:'KU', date:'GuideFong Partner',
+    title:'Kabaddi United HK — Play the Traditional Sport', rating:5,
+    text:'Cultural integration through kabaddi — learn and play the traditional South Asian team sport. A social enterprise promoting diversity and connection through sport in Hong Kong.',
+    tags:['Sports','Kabaddi','TeamSport','Culture'], venue:'Kabaddi United HK · Kowloon', likes:367,
+    comments:[{a:'sportshk',t:'Never played kabaddi before — SO much fun'},{a:'crew.hang',t:'Perfect for group outings'}],
+    category:'Activities 🎯', linkedActivity:'t5', linkedFood:null },
+
+  { id:6, type:'photo', emoji:'🥟', bg:'linear-gradient(135deg,#BF360C,#E64A19)', emojiColor:'#FFCCBC', h:250,
+    img:'Reeti Riwaz Griha.jpeg',
+    author:'reetiriwaz', authorColor:'#BF360C', avatar:'RR', date:'GuideFong Partner',
+    title:'Reeti Riwaz Griha — Chef Kamala\'s Momos', rating:5,
+    text:'Authentic Nepalese restaurant in Jordan offering street food made with fresh ingredients every morning. Chef Kamala Rai\'s signature momos and snacks are not to be missed.',
+    tags:['Nepalese','Momos','Jordan','StreetFood'], venue:'Reeti Riwaz Griha · Jordan', likes:643,
+    comments:[{a:'momo.lover',t:'The best momos in Hong Kong, hands down'},{a:'foodie_hk',t:'Chef Kamala is a legend'}],
+    category:'Dining 🍜', linkedActivity:null, linkedFood:'d1' },
+
+  { id:7, type:'photo', emoji:'🥘', bg:'linear-gradient(135deg,#1B5E20,#388E3C)', emojiColor:'#C8E6C9', h:260,
+    img:'Kampoeng Indonesia Restaurant.jpeg',
+    author:'kampoengindo', authorColor:'#388E3C', avatar:'KI', date:'GuideFong Partner',
+    title:'Kampoeng Indonesia — Authentic Indonesian Flavours', rating:5,
+    text:'Nasi Goreng, Rendang, Satay, and Gado-Gado — authentic Indonesian flavours in Wan Chai. A beloved halal restaurant bringing the tastes of Indonesia to Hong Kong.',
+    tags:['Indonesian','Halal','WanChai','NasiGoreng'], venue:'Kampoeng Indonesia Restaurant · Wan Chai', likes:494,
+    comments:[{a:'halal.hk',t:'Best Indonesian food in Hong Kong'},{a:'foodcritic',t:'The Rendang is incredible'}],
+    category:'Dining 🍜', linkedActivity:null, linkedFood:'d2' },
+
+  { id:8, type:'photo', emoji:'🍚', bg:'linear-gradient(135deg,#E65100,#FF8F00)', emojiColor:'#FFF3E0', h:240,
+    img:'KinKaoWanchai1.JPG',
+    author:'kinkao_hk', authorColor:'#E65100', avatar:'KK', date:'GuideFong Partner',
+    title:'Kin Kao — Authentic Thai Comfort Food', rating:5,
+    text:'"Eat rice" in Thai — over six years strong serving pork knuckle rice and bold noodles. Authentic Thai comfort at affordable prices on HK Island.',
+    tags:['Thai','PorkKnuckle','HKIsland','Affordable'], venue:'Kin Kao · HK Island', likes:1203,
+    comments:[{a:'noodlequeen',t:'The pork knuckle rice is ELITE'},{a:'thaifoodies',t:'6 years and still the best'}],
+    category:'Dining 🍜', linkedActivity:null, linkedFood:'d3' },
+
+  { id:9, type:'photo', emoji:'👑', bg:'linear-gradient(135deg,#3E2723,#5D4037)', emojiColor:'#D7CCC8', h:270,
+    img:'Curry King Indian Restaurant.webp',
+    author:'curryking1922', authorColor:'#5D4037', avatar:'CK', date:'GuideFong Partner',
+    title:'Curry King — A 100-Year Culinary Legacy', rating:5,
+    text:'Family-operated Pakistani establishment since 1922 serving authentic North Indian curries and traditional breads. Second generation. A culinary gem in Kowloon City.',
+    tags:['Indian','Curry','KowloonCity','Heritage'], venue:'Curry King Indian Restaurant · Kowloon City', likes:902,
+    comments:[{a:'curryclub',t:'100 years and still the best curries in HK'},{a:'heritage.eats',t:'A true institution'}],
+    category:'Dining 🍜', linkedActivity:null, linkedFood:'d4' },
+
+  { id:10, type:'photo', emoji:'🍬', bg:'linear-gradient(135deg,#880E4F,#AD1457)', emojiColor:'#FCE4EC', h:230,
+    img:'Kamal Sweets Corner.jpeg',
+    author:'kamalsweets', authorColor:'#AD1457', avatar:'KS', date:'GuideFong Partner',
+    title:'Kamal Sweets Corner — Since 1996', rating:5,
+    text:'A Chung King Mansion institution since 1996. Authentic Indian fast food and traditional sweets — samosas, gulab jamuns, and barfis. Freshly prepared every day.',
+    tags:['Indian','StreetFood','ChungKing','TST'], venue:'Kamal Sweets Corner · Chung King, TST', likes:1387,
+    comments:[{a:'sweetooth_hk',t:'The gulab jamuns are life-changing'},{a:'ckm.explorer',t:'Been coming here for 10 years, never disappoints'}],
+    category:'Dining 🍜', linkedActivity:null, linkedFood:'d5' },
+];
+
+let exploreState = {
+  activeCategory: 'All',
+  likedPosts: JSON.parse(localStorage.getItem('daycation_likes') || '[]'),
+  postLikes: Object.fromEntries(EXPLORE_POSTS.map(p => [p.id, p.likes])),
+  activePost: null,
+};
+
+function saveLikes() {
+  try { localStorage.setItem('daycation_likes', JSON.stringify(exploreState.likedPosts)); } catch(e) {}
+}
+
+function renderExploreCats() {
+  const el = document.getElementById('explore-cats');
+  if (!el) return;
+  el.innerHTML = EXPLORE_CATS.map(c => `
+    <button class="explore-cat${exploreState.activeCategory === c ? ' active':''}" onclick="setExploreCategory('${c}')">${c}</button>
+  `).join('');
+}
+
+function setExploreCategory(cat) {
+  exploreState.activeCategory = cat;
+  renderExploreCats();
+  renderExploreGrid();
+}
+
+function filterExplore(q) {
+  renderExploreGrid(q.toLowerCase());
+}
+
+function renderExploreGrid(search = '') {
+  const grid = document.getElementById('explore-grid');
+  if (!grid) return;
+  let posts = EXPLORE_POSTS;
+  if (exploreState.activeCategory !== 'All') {
+    posts = posts.filter(p => p.category === exploreState.activeCategory);
+  }
+  if (search) {
+    posts = posts.filter(p =>
+      p.title.toLowerCase().includes(search) ||
+      p.author.toLowerCase().includes(search) ||
+      p.tags.some(t => t.toLowerCase().includes(search)) ||
+      p.venue.toLowerCase().includes(search) ||
+      p.text.toLowerCase().includes(search)
+    );
+  }
+  if (posts.length === 0) {
+    grid.innerHTML = `<div style="grid-column:span 4;text-align:center;padding:4rem 2rem;color:var(--ink-muted)">No posts found. Try a different search or category.</div>`;
+    return;
+  }
+  grid.innerHTML = posts.map(p => {
+    const liked = exploreState.likedPosts.includes(p.id);
+    const likeCount = exploreState.postLikes[p.id];
+    const likeDisplay = likeCount >= 1000 ? (likeCount/1000).toFixed(1)+'k' : likeCount;
+    return `
+    <div class="explore-card" onclick="openPost(${p.id})">
+      <div class="explore-card-visual" style="--h:${p.h}px;min-height:${p.h}px;background:${p.bg}">
+        ${p.img ? `<img src="${p.img}" alt="${p.title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0" onload="this.style.opacity=1" onerror="this.remove()" loading="lazy">` : ''}
+        <div class="media-overlay"></div>
+        <span style="position:absolute;bottom:10px;left:12px;font-size:1.3rem;z-index:2;filter:drop-shadow(0 1px 4px rgba(0,0,0,0.5))">${p.emoji}</span>
+        ${p.type==='video' ? `<div class="video-badge" style="z-index:3">VIDEO</div><div class="play-btn" style="z-index:2"><div class="play-btn-inner">▶</div></div>` : ''}
+      </div>
+      <div class="explore-card-info">
+        <div class="explore-card-title">${p.title}</div>
+        <div class="explore-card-author">
+          <div class="explore-author-avatar" style="background:${p.authorColor}">${p.avatar}</div>
+          <div class="explore-author-name">@${p.author}</div>
+        </div>
+        <div class="explore-card-footer">
+          <div class="explore-card-tags">
+            ${p.tags.slice(0,2).map(t => `<span class="explore-tag">#${t}</span>`).join('')}
+          </div>
+          <div class="explore-card-likes${liked?' liked':''}" onclick="event.stopPropagation();toggleLike(${p.id},this)">
+            <span class="like-icon">${liked ? '♥' : '♡'}</span> ${likeDisplay}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleLike(id, el) {
+  const idx = exploreState.likedPosts.indexOf(id);
+  if (idx === -1) {
+    exploreState.likedPosts.push(id);
+    exploreState.postLikes[id]++;
+    el.classList.add('liked');
+    el.querySelector('.like-icon').textContent = '♥';
+  } else {
+    exploreState.likedPosts.splice(idx, 1);
+    exploreState.postLikes[id]--;
+    el.classList.remove('liked');
+    el.querySelector('.like-icon').textContent = '♡';
+  }
+  const count = exploreState.postLikes[id];
+  el.childNodes[1].textContent = ' ' + (count >= 1000 ? (count/1000).toFixed(1)+'k' : count);
+  saveLikes();
+}
+
+function openPost(id) {
+  const p = EXPLORE_POSTS.find(x => x.id === id);
+  if (!p) return;
+  exploreState.activePost = p;
+
+  document.getElementById('post-modal-emoji').textContent = p.emoji;
+  const mediaEl = document.getElementById('post-modal-media');
+  mediaEl.style.background = p.bg;
+  document.getElementById('post-modal-media-bg').textContent = p.emoji;
+  // Show real photo if available
+  const existingImg = mediaEl.querySelector('img.modal-photo');
+  if (existingImg) existingImg.remove();
+  if (p.img) {
+    const img = document.createElement('img');
+    img.className = 'modal-photo';
+    img.src = p.img;
+    img.alt = p.title;
+    img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.3s;z-index:0';
+    img.onload = () => img.style.opacity = '1';
+    img.onerror = () => img.remove();
+    mediaEl.insertBefore(img, mediaEl.firstChild);
+  }
+  document.getElementById('post-modal-avatar').textContent = p.avatar;
+  document.getElementById('post-modal-avatar').style.background = p.authorColor;
+  document.getElementById('post-modal-author-name').textContent = '@' + p.author;
+  document.getElementById('post-modal-date').textContent = p.date + (p.type==='video' ? ' · 📹 Video' : ' · 📷 Photo');
+  document.getElementById('post-modal-stars').textContent = '★'.repeat(p.rating);
+  document.getElementById('post-modal-rating-text').textContent = `${p.rating}.0 / 5`;
+  document.getElementById('post-modal-title').textContent = p.title;
+  document.getElementById('post-modal-text').textContent = p.text;
+  document.getElementById('post-modal-tags').innerHTML = p.tags.map(t => `<span class="post-modal-tag">#${t}</span>`).join('');
+  document.getElementById('post-modal-venue').innerHTML = `📍 <strong>${p.venue}</strong>`;
+
+  // Comments
+  document.getElementById('post-modal-comments').innerHTML = p.comments.map(c => `
+    <div class="comment">
+      <div class="comment-avatar">${c.a.slice(0,2).toUpperCase()}</div>
+      <div class="comment-body">
+        <div class="comment-name">@${c.a}</div>
+        <div class="comment-text">${c.t}</div>
+      </div>
+    </div>`).join('');
+
+  // Like state
+  const liked = exploreState.likedPosts.includes(id);
+  const likeBtn = document.getElementById('modal-like-btn');
+  const likeCount = exploreState.postLikes[id];
+  document.getElementById('modal-like-icon').textContent = liked ? '♥' : '♡';
+  document.getElementById('modal-like-count').textContent = likeCount >= 1000 ? (likeCount/1000).toFixed(1)+'k' : likeCount;
+  likeBtn.classList.toggle('liked', liked);
+
+  document.getElementById('post-modal-overlay').classList.add('open');
+  document.getElementById('comment-input').value = '';
+}
+
+function closePostModal() {
+  document.getElementById('post-modal-overlay').classList.remove('open');
+  exploreState.activePost = null;
+}
+
+function handlePostOverlayClick(e) {
+  if (e.target === document.getElementById('post-modal-overlay')) closePostModal();
+}
+
+function toggleModalLike() {
+  const p = exploreState.activePost;
+  if (!p) return;
+  const idx = exploreState.likedPosts.indexOf(p.id);
+  if (idx === -1) {
+    exploreState.likedPosts.push(p.id);
+    exploreState.postLikes[p.id]++;
+    document.getElementById('modal-like-icon').textContent = '♥';
+    document.getElementById('modal-like-btn').classList.add('liked');
+  } else {
+    exploreState.likedPosts.splice(idx, 1);
+    exploreState.postLikes[p.id]--;
+    document.getElementById('modal-like-icon').textContent = '♡';
+    document.getElementById('modal-like-btn').classList.remove('liked');
+  }
+  const count = exploreState.postLikes[p.id];
+  document.getElementById('modal-like-count').textContent = count >= 1000 ? (count/1000).toFixed(1)+'k' : count;
+  saveLikes();
+  renderExploreGrid();
+}
+
+function submitComment() {
+  const input = document.getElementById('comment-input');
+  const val = input.value.trim();
+  if (!val) return;
+  const p = exploreState.activePost;
+  if (!p) return;
+  const _cu2 = getCurrentUser(); const user = _cu2 ? (_cu2.name || _cu2.email.split('@')[0]) : 'you';
+  p.comments.push({ a: user, t: val });
+  document.getElementById('post-modal-comments').innerHTML += `
+    <div class="comment">
+      <div class="comment-avatar" style="background:var(--red);color:white">${user.slice(0,2).toUpperCase()}</div>
+      <div class="comment-body">
+        <div class="comment-name">@${user}</div>
+        <div class="comment-text">${val}</div>
+      </div>
+    </div>`;
+  input.value = '';
+  document.getElementById('post-modal-comments').scrollTop = 9999;
+}
+
+function savePostPlan() {
+  if (!isLoggedIn()) { openAuthModal('login', savePostPlan); return; }
+  showSaveToast('🔖 Plan saved to your collection!');
+}
+
+function sharePost() {
+  const p = exploreState.activePost;
+  if (!p) return;
+  showSaveToast('🔗 Link copied to clipboard!');
+}
+
+function bookFromPost() {
+  const p = exploreState.activePost;
+  if (!p) return;
+  if (p.linkedActivity) { const t = tours.find(a => a.id === p.linkedActivity); if (t) state.selected.tours.push(t); }
+  if (p.linkedFood) { const d = dining.find(f => f.id === p.linkedFood); if (d) state.selected.dinings.push(d); }
+  closePostModal();
+  showPage('browse');
+  setTimeout(() => { renderCards(); updateBar(); }, 100);
+}
+
+// Init explore
+function initExplore() {
+  renderExploreCats();
+  renderExploreGrid();
+}
+
+// Override showPage to init explore on visit
+const _savedShowPage = showPage;
+showPage = function(name) {
+  _savedShowPage(name);
+  if (name === 'explore') initExplore();
+};
+
+// ─── SAVED PLANS ───
+let savedPlans = [];
+try {
+  const _cu = getCurrentUser();
+  if (_cu) savedPlans = JSON.parse(localStorage.getItem('daycation_saved_' + _cu.email) || '[]');
+} catch(e) {}
+
+function savePlansToStorage() {
+  const _cu = getCurrentUser();
+  if (!_cu) return;
+  try { localStorage.setItem('daycation_saved_' + _cu.email, JSON.stringify(savedPlans)); } catch(e) {}
+}
+
+function updateHeartNav() {
+  const btn = document.getElementById('nav-heart');
+  const badge = document.getElementById('heart-badge');
+  if (!btn || !badge) return;
+  const count = savedPlans.length;
+  if (count > 0) {
+    btn.classList.add('has-saves');
+    badge.style.display = 'flex';
+    badge.textContent = count;
+  } else {
+    btn.classList.remove('has-saves');
+    badge.style.display = 'none';
+  }
+}
+
+function saveCurrentPlan() {
+  if (!isLoggedIn()) {
+    // Redirect to saved page which will show login prompt
+    showPage('saved');
+    setTimeout(() => openAuthModal('login', saveCurrentPlan), 200);
+    return;
+  }
+  const { activity, food } = state.selected;
+  if (!activity && !food) {
+    showSaveToast('Select an activity or food first!'); return;
+  }
+  const n = state.numPeople;
+  const actTotal = activity ? activity.price * n : 0;
+  const foodTotal = food ? food.price + Math.max(0, (n-2)) * Math.round(food.price * 0.4) : 0;
+  let total = actTotal + foodTotal;
+  if (state.currentTier === 3) total += TRANSPORT_PRICE;
+
+  // Check if already saved
+  const key = `${activity?.id||''}-${food?.id||''}-${state.currentTier}-${n}`;
+  if (savedPlans.find(p => p.key === key)) {
+    showSaveToast('Already saved! ♥'); return;
+  }
+
+  const plan = {
+    key, id: Date.now(),
+    tier: state.currentTier,
+    tierLabel: TIER_LABELS[state.currentTier],
+    activity: activity ? { id: activity.id, name: activity.name, emoji: activity.emoji, district: activity.district } : null,
+    food: food ? { id: food.id, name: food.name, emoji: food.emoji, district: food.district, type: food.type } : null,
+    numPeople: n,
+    total,
+    savedAt: new Date().toLocaleDateString('en-HK', { month:'short', day:'numeric' }),
+  };
+
+  savedPlans.unshift(plan);
+  savePlansToStorage();
+  updateHeartNav();
+
+  // Animate heart button
+  const saveBtn = document.getElementById('save-btn');
+  if (saveBtn) {
+    saveBtn.textContent = '♥';
+    saveBtn.style.color = 'var(--red)';
+    saveBtn.style.borderColor = 'var(--red)';
+    saveBtn.style.transform = 'scale(1.2)';
+    setTimeout(() => { saveBtn.style.transform = 'scale(1)'; }, 200);
+  }
+  showSaveToast('♥ Plan saved!');
+}
+
+function unsavePlan(id) {
+  savedPlans = savedPlans.filter(p => p.id !== id);
+  savePlansToStorage();
+  updateHeartNav();
+  renderSavedPage();
+}
+
+function renderSavedPage() {
+  const container = document.getElementById('saved-content');
+  if (!container) return;
+
+  if (!isLoggedIn()) {
+    container.innerHTML = `
+      <div class="saved-empty">
+        <div class="empty-heart">♡</div>
+        <h3>Log in to see your saved plans</h3>
+        <p>Create an account or log in to save Daycation packages<br>and access them anytime.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="openAuthModal('login')">Log In</button>
+          <button class="btn-secondary" onclick="openAuthModal('signup')">Sign Up — it's free</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (savedPlans.length === 0) {
+    container.innerHTML = `
+      <div class="saved-empty">
+        <div class="empty-heart">♡</div>
+        <h3>No saved plans yet</h3>
+        <p>While browsing, hit the ♡ heart button to save packages you love.<br>They'll all show up here, ready to book.</p>
+        <button class="btn-primary" onclick="showPage('browse')">Browse Experiences ✦</button>
+      </div>`;
+    return;
+  }
+
+  const bannerClass = ['','t1','t2','t3'];
+  container.innerHTML = `<div class="saved-grid">${savedPlans.map(plan => {
+    const emojis = [plan.activity?.emoji, plan.food?.emoji].filter(Boolean).join(' ');
+    const tierNum = ['','I','II','III'][plan.tier];
+    const groupLabel = plan.numPeople === 1 ? 'Solo' : plan.numPeople === 2 ? '2 people' : `${plan.numPeople} people`;
+    const districts = [plan.activity?.district, plan.food?.district].filter(Boolean).join(' · ');
+    return `
+      <div class="saved-card">
+        <div class="saved-card-banner ${bannerClass[plan.tier]}">
+          <span style="font-size:2.5rem">${emojis}</span>
+          <div class="saved-tier-pill">Tier ${tierNum}</div>
+          <button class="saved-unsave-btn" onclick="unsavePlan(${plan.id})" title="Remove">♥</button>
+        </div>
+        <div class="saved-card-body">
+          <h4>${[plan.activity?.name, plan.food?.name].filter(Boolean).join(' + ')}</h4>
+          <div class="saved-card-meta">
+            <span>${districts}</span>
+            ${districts ? '<span class="saved-card-meta-dot"></span>' : ''}
+            <span>${groupLabel}</span>
+            <span class="saved-card-meta-dot"></span>
+            <span>Saved ${plan.savedAt}</span>
+          </div>
+          <div style="font-size:0.75rem;color:var(--ink-muted)">${plan.tierLabel}</div>
+          <div class="saved-card-footer">
+            <div class="saved-card-price">HK$${plan.total}<span> total · HK$${Math.round(plan.total/plan.numPeople)}/person</span></div>
+            <button class="saved-book-btn" onclick="bookSavedPlan(${plan.id})">Book Now</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function bookSavedPlan(id) {
+  const plan = savedPlans.find(p => p.id === id);
+  if (!plan) return;
+  // Restore state from saved plan
+  state.currentTier = plan.tier;
+  state.numPeople = plan.numPeople;
+  state.selected.activity = plan.activity ? activities.find(a => a.id === plan.activity.id) || null : null;
+  state.selected.food = plan.food ? foods.find(f => f.id === plan.food.id) || null : null;  showPage('browse');
+  setTimeout(() => {
+    renderCards();
+    updateBar();
+    // Update tier selector visually
+    document.querySelectorAll('.tier-sel').forEach(t => {
+      const match = parseInt(t.dataset.tier) === plan.tier;
+      t.style.background = match ? 'var(--red)' : 'white';
+      t.style.color = match ? 'white' : 'var(--ink-soft)';
+      t.style.borderColor = match ? 'var(--red)' : 'var(--border)';
+    });
+    // Update people counter
+    document.getElementById('people-count').textContent = plan.numPeople;
+    const labels = { 1:'solo', 2:'couple', 3:'trio', 4:'group of 4' };
+    document.getElementById('people-label').textContent = labels[plan.numPeople] || `group of ${plan.numPeople}`;
+    if (state.selected.activity && state.selected.food) {
+      document.getElementById('checkout-btn').disabled = false;
+    }
+  }, 100);
+}
+
+function showSaveToast(msg) {
+  // Reuse garden toast if on browse page, else create temporary toast
+  const existing = document.getElementById('garden-toast');
+  if (existing) { existing.textContent = msg; existing.classList.add('show'); clearTimeout(existing._t); existing._t = setTimeout(() => existing.classList.remove('show'), 2200); return; }
+  const t = document.createElement('div');
+  t.className = 'garden-toast show';
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 20px;border-radius:100px;font-size:0.85rem;font-weight:500;z-index:300;white-space:nowrap;';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+// Override showPage to render saved page on visit
+const _origShowPage = showPage;
+showPage = function(name) {
+  _origShowPage(name);
+  if (name === 'saved') renderSavedPage();
+  if (name === 'garden') { renderGarden(); }
+};
+
+updateHeartNav();
+
+// Enter key support for auth inputs
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const overlay = document.getElementById('auth-modal-overlay');
+  if (!overlay || !overlay.classList.contains('open')) return;
+  const loginForm = document.getElementById('auth-form-login');
+  const signupForm = document.getElementById('auth-form-signup');
+  if (loginForm && loginForm.style.display !== 'none') handleLogin();
+  else if (signupForm && signupForm.style.display !== 'none') handleSignup();
+});
+
+// ─── GARDEN GAME ───
+
+const FLOWERS = [
+  { id:'rose',     emoji:'🌹', name:'Rose',       time:30,  xp:20, unlockLv:1 },
+  { id:'sunflower',emoji:'🌻', name:'Sunflower',  time:20,  xp:15, unlockLv:1 },
+  { id:'tulip',    emoji:'🌷', name:'Tulip',      time:45,  xp:30, unlockLv:2 },
+  { id:'daisy',    emoji:'🌼', name:'Daisy',      time:15,  xp:10, unlockLv:1 },
+  { id:'hibiscus', emoji:'🌺', name:'Hibiscus',   time:60,  xp:50, unlockLv:3 },
+  { id:'cherry',   emoji:'🌸', name:'Cherry Blossom', time:90, xp:80, unlockLv:4 },
+  { id:'lotus',    emoji:'🪷', name:'Lotus',      time:120, xp:120,unlockLv:5 },
+  { id:'bouquet',  emoji:'💐', name:'Bouquet',    time:180, xp:200,unlockLv:6 },
+];
+
+const LEVELS = [
+  { lv:1, name:'Seedling',    xpNeeded:0,    coupon:null },
+  { lv:2, name:'Sprout',      xpNeeded:100,  coupon:null },
+  { lv:3, name:'Budding',     xpNeeded:250,  coupon:{value:'HK$30 off',code:'BLOOM30',min:'HK$200'} },
+  { lv:4, name:'Blooming',    xpNeeded:500,  coupon:{value:'HK$60 off',code:'BLOOM60',min:'HK$350'} },
+  { lv:5, name:'Flourishing', xpNeeded:900,  coupon:{value:'HK$100 off',code:'BLOOM100',min:'HK$500'} },
+  { lv:6, name:'Garden Pro',  xpNeeded:1500, coupon:{value:'15% off any package',code:'GARDENSTAR',min:'Any tier'} },
+  { lv:7, name:'Flower Queen',xpNeeded:2500, coupon:{value:'Free Tier I upgrade',code:'QUEENDAY',min:'Tier I+'} },
+];
+
+const GRID_SIZE = 15; // 3x5
+
+const gState = {
+  plots: Array.from({length: GRID_SIZE}, () => ({ state:'empty', flower:null, plantedAt:null, watered:false, stage:0 })),
+  xp: 0,
+  level: 1,
+  water: 5,
+  harvested: 0,
+  coupons: [],
+  selectedSeed: 'rose',
+  tool: 'plant',
+  tick: 0,
+};
+
+function gSave() { try { localStorage.setItem('daycation_garden', JSON.stringify(gState)); } catch(e){} }
+function gLoad() {
+  try {
+    const d = JSON.parse(localStorage.getItem('daycation_garden'));
+    if (d) { Object.assign(gState, d); }
+  } catch(e) {}
+}
+
+function getCurrentLevel() {
+  let lv = LEVELS[0];
+  for (const l of LEVELS) { if (gState.xp >= l.xpNeeded) lv = l; }
+  return lv;
+}
+function getNextLevel() {
+  const idx = LEVELS.findIndex(l => l.lv === getCurrentLevel().lv);
+  return LEVELS[idx + 1] || null;
+}
+
+function renderGarden() {
+  renderPlots();
+  renderSeeds();
+  renderCoupons();
+  renderStats();
+}
+
+function renderStats() {
+  const lv = getCurrentLevel();
+  const next = getNextLevel();
+  document.getElementById('level-badge').textContent = `Lv.${lv.lv} ${lv.name}`;
+  document.getElementById('water-count').textContent = gState.water;
+  document.getElementById('harvest-count').textContent = gState.harvested;
+  document.getElementById('coupon-count').textContent = gState.coupons.length;
+
+  if (next) {
+    const pct = Math.min(100, Math.round(((gState.xp - lv.xpNeeded) / (next.xpNeeded - lv.xpNeeded)) * 100));
+    document.getElementById('xp-bar').style.width = pct + '%';
+    document.getElementById('xp-label').textContent = `${gState.xp - lv.xpNeeded} / ${next.xpNeeded - lv.xpNeeded} XP`;
+  } else {
+    document.getElementById('xp-bar').style.width = '100%';
+    document.getElementById('xp-label').textContent = 'Max level reached! 🌟';
+  }
+}
+
+function renderPlots() {
+  const grid = document.getElementById('plot-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  gState.plots.forEach((plot, i) => {
+    const div = document.createElement('div');
+    div.className = 'plot';
+    div.onclick = () => clickPlot(i);
+
+    if (plot.state === 'empty') {
+      div.classList.add('empty');
+      div.innerHTML = `<span style="font-size:1.5rem;opacity:0.3">＋</span>`;
+    } else {
+      const flower = FLOWERS.find(f => f.id === plot.flower);
+      const stageEmojis = ['🌱','🌱','🪴','🪴',''];
+      div.classList.add(`stage-${plot.stage}`);
+      if (plot.watered) div.classList.add('watered');
+
+      let inner = '';
+      if (plot.stage < 4) {
+        inner = `<span class="plot-emoji">${stageEmojis[plot.stage]}</span>`;
+        const pct = (plot.stage / 4) * 100;
+        inner += `<div class="plot-progress"><div class="plot-progress-fill" style="width:${pct}%"></div></div>`;
+      } else {
+        inner = `<span class="plot-emoji">${flower ? flower.emoji : '🌸'}</span>`;
+      }
+      div.innerHTML = inner;
+
+      if (plot.stage === 4) {
+        div.title = 'Ready! Click to harvest';
+      }
+    }
+    grid.appendChild(div);
+  });
+}
+
+function renderSeeds() {
+  const grid = document.getElementById('seed-grid');
+  if (!grid) return;
+  const lv = getCurrentLevel();
+  grid.innerHTML = FLOWERS.map(f => {
+    const locked = f.unlockLv > lv.lv;
+    const sel = gState.selectedSeed === f.id && !locked;
+    return `<div class="seed-btn${sel?' selected':''}${locked?' locked':''}" onclick="${locked ? '' : `selectSeed('${f.id}')`}">
+      <span class="seed-emoji">${locked ? '🔒' : f.emoji}</span>
+      <span class="seed-name">${f.name}</span>
+      <span class="seed-time">${f.time}s grow</span>
+      <span class="seed-xp">+${f.xp} XP</span>
+      ${locked ? `<span style="font-size:0.6rem;color:#c0392b">Lv.${f.unlockLv}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderCoupons() {
+  const list = document.getElementById('coupon-list');
+  if (!list) return;
+  const lv = getCurrentLevel();
+
+  // Show earned coupons
+  let html = '';
+  if (gState.coupons.length === 0 && lv.lv < 3) {
+    html = `<div style="font-size:0.8rem;color:var(--ink-muted);text-align:center;padding:1rem 0">
+      Reach Level 3 to earn your first coupon! 🎟️
+    </div>`;
+  }
+  gState.coupons.forEach(c => {
+    html += `<div class="coupon-card">
+      <div>
+        <div class="coupon-value">${c.value}</div>
+        <div class="coupon-label">Min. spend: ${c.min}</div>
+      </div>
+      <button class="coupon-use-btn" onclick="useCoupon('${c.code}')">Use</button>
+    </div>`;
+  });
+
+  // Show locked upcoming coupons
+  LEVELS.filter(l => l.coupon && l.lv > lv.lv).slice(0,2).forEach(l => {
+    html += `<div class="coupon-card coupon-locked" style="background:linear-gradient(135deg,#888,#555)">
+      <div>
+        <div class="coupon-value" style="font-size:1rem">🔒 ${l.coupon.value}</div>
+        <div class="coupon-label">Unlock at Level ${l.lv} ${l.name}</div>
+      </div>
+    </div>`;
+  });
+
+  list.innerHTML = html;
+}
+
+function selectSeed(id) {
+  gState.selectedSeed = id;
+  renderSeeds();
+  setTool('plant');
+}
+
+function setTool(tool) {
+  gState.tool = tool;
+  ['plant','water','harvest'].forEach(t => {
+    const btn = document.getElementById('tool-' + t);
+    if (btn) btn.classList.toggle('active-tool', t === tool);
+  });
+  const hints = {
+    plant: 'Click an empty plot to plant your selected flower',
+    water: 'Click a planted plot to water it (speeds up growth)',
+    harvest: 'Click a fully grown flower to harvest it for XP',
+  };
+  const h = document.getElementById('garden-hint');
+  if (h) h.textContent = hints[tool];
+}
+
+function clickPlot(i) {
+  const plot = gState.plots[i];
+  if (gState.tool === 'plant') {
+    if (plot.state !== 'empty') { showToast('This plot already has something growing!'); return; }
+    const flower = FLOWERS.find(f => f.id === gState.selectedSeed);
+    const lv = getCurrentLevel();
+    if (flower.unlockLv > lv.lv) { showToast(`Reach Level ${flower.unlockLv} to plant this!`); return; }
+    plot.state = 'growing';
+    plot.flower = gState.selectedSeed;
+    plot.plantedAt = Date.now();
+    plot.watered = false;
+    plot.stage = 0;
+    showToast(`${flower.emoji} ${flower.name} planted!`);
+  } else if (gState.tool === 'water') {
+    if (plot.state === 'empty') { showToast('Nothing here to water!'); return; }
+    if (plot.stage >= 4) { showToast('This flower is ready to harvest!'); return; }
+    if (plot.watered) { showToast('Already watered!'); return; }
+    if (gState.water <= 0) { showToast('No water left! Refills tomorrow.'); return; }
+    plot.watered = true;
+    gState.water--;
+    showToast('💧 Watered! Growing 2× faster now.');
+  } else if (gState.tool === 'harvest') {
+    if (plot.state === 'empty') { showToast('Nothing to harvest here!'); return; }
+    if (plot.stage < 4) { showToast('Not ready yet! Keep waiting...'); return; }
+    const flower = FLOWERS.find(f => f.id === plot.flower);
+    const xpGained = flower ? flower.xp : 10;
+    gState.xp += xpGained;
+    gState.harvested++;
+    plot.state = 'empty';
+    plot.flower = null;
+    plot.stage = 0;
+    plot.watered = false;
+    showToast(`${flower.emoji} Harvested! +${xpGained} XP`);
+    checkLevelUp();
+  }
+  gSave();
+  renderGarden();
+}
+
+function waterAll() {
+  if (gState.water < 3) { showToast('Need at least 3 water to water all!'); return; }
+  let watered = 0;
+  gState.plots.forEach(p => {
+    if (p.state !== 'empty' && p.stage < 4 && !p.watered) { p.watered = true; watered++; }
+  });
+  if (watered === 0) { showToast('No plants need watering right now!'); return; }
+  gState.water -= 3;
+  showToast(`💧 Watered ${watered} plants!`);
+  gSave();
+  renderGarden();
+}
+
+function checkLevelUp() {
+  const prev = gState.level;
+  const lv = getCurrentLevel();
+  if (lv.lv > prev) {
+    gState.level = lv.lv;
+    setTimeout(() => {
+      showToast(`🎉 Level Up! You're now Level ${lv.lv} ${lv.name}!`);
+      if (lv.coupon) {
+        setTimeout(() => {
+          gState.coupons.push(lv.coupon);
+          showToast(`🎟️ New coupon unlocked: ${lv.coupon.value}!`);
+          renderCoupons();
+          document.getElementById('coupon-count').textContent = gState.coupons.length;
+        }, 1800);
+      }
+    }, 300);
+  }
+}
+
+function useCoupon(code) {
+  showToast(`✅ Coupon ${code} copied! Apply it at checkout.`);
+  showPage('browse');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('garden-toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Growth ticker — runs every second
+function growthTick() {
+  let changed = false;
+  const now = Date.now();
+  gState.plots.forEach(plot => {
+    if (plot.state !== 'growing' || plot.stage >= 4) return;
+    const flower = FLOWERS.find(f => f.id === plot.flower);
+    if (!flower) return;
+    const growTime = flower.time * 1000; // ms
+    const speed = plot.watered ? 2 : 1;
+    const elapsed = (now - plot.plantedAt) * speed;
+    const newStage = Math.min(4, Math.floor((elapsed / growTime) * 4));
+    if (newStage !== plot.stage) { plot.stage = newStage; changed = true; }
+  });
+  if (changed) { gSave(); renderPlots(); }
+  // Refill 1 water every 60s
+  gState.tick++;
+  if (gState.tick % 60 === 0 && gState.water < 10) {
+    gState.water = Math.min(10, gState.water + 1);
+    document.getElementById('water-count').textContent = gState.water;
+    gSave();
+  }
+}
+
+function initGarden() {
+  gLoad();
+  if (gState.level === undefined) gState.level = 1;
+  renderGarden();
+  setInterval(growthTick, 1000);
+}
+
+initGarden();
+
+// ─── DAYCASH REWARDS SYSTEM ───
+// Tier progression based on TOTAL SPEND (protects margin)
+// Free users earn 1%, capped redemption, 90-day expiry
+// Premium users earn 3% base, no expiry, full redemption, AI features
+
+const DC_TIERS = [
+  {
+    id:'jade', name:'Jade', icon:'🪨', minBookings:0, maxBookings:4,
+    freeRate:1, premRate:4,
+    color:'#5D7A5D', bgClass:'tier-jade',
+    perks: ['🎂 Birthday surprise reward']
+  },
+  {
+    id:'pearl', name:'Pearl', icon:'🔵', minBookings:5, maxBookings:9,
+    freeRate:2, premRate:4,
+    color:'#1565C0', bgClass:'tier-pearl',
+    perks: ['🎂 Birthday surprise reward', '🔑 Early access to new venues', '📞 Concierge support']
+  },
+  {
+    id:'gold', name:'Gold', icon:'🌟', minBookings:10, maxBookings:19,
+    freeRate:3, premRate:4,
+    color:'#F57F17', bgClass:'tier-gold',
+    perks: ['🎂 Birthday surprise reward', '🔑 Early access to new venues', '📞 Concierge support', '🥂 Free appetizer or drinks (when available)']
+  },
+  {
+    id:'dragon', name:'Dragon', icon:'🐉', minBookings:20, maxBookings:Infinity,
+    freeRate:4, premRate:4,
+    color:'#880E4F', bgClass:'tier-dragon',
+    perks: ['🎂 Birthday surprise reward', '🔑 Early access to new venues', '📞 Concierge support', '🥂 Free appetizer or drinks (when available)', '⭐ VIP venue access']
+  },
+];
+
+// Premium gets Dragon tier instantly + AI + no expiry + +1% on full packages
+const DC_FREE_REDEEM_CAP = 100;
+const DC_PREM_REDEEM_CAP = 500;
+const DC_FREE_EXPIRY_DAYS = 90;
+
+function isPremium() {
+  try { const u = JSON.parse(localStorage.getItem('daycation_user') || 'null'); return u && u.premium === true; } catch(e) { return false; }
+}
+function getDCState() {
+  try { return JSON.parse(localStorage.getItem('daycation_dc') || 'null'); } catch(e) { return null; }
+}
+function saveDCState(s) {
+  try { localStorage.setItem('daycation_dc', JSON.stringify(s)); } catch(e) {}
+}
+function initDCState() {
+  let s = getDCState();
+  if (!s) s = { balance:0, totalEarned:0, totalRedeemed:0, bookings:0, history:[], lastActivity:Date.now() };
+  if (s.bookings === undefined) s.bookings = 0;
+  return s;
+}
+function getCurrentTier(bookings) {
+  if (isPremium()) return DC_TIERS[3]; // Dragon automatically
+  let t = DC_TIERS[0];
+  for (const tier of DC_TIERS) { if (bookings >= tier.minBookings) t = tier; }
+  return t;
+}
+function getDayCashRate() {
+  const s = getDCState();
+  const bookings = s ? (s.bookings || 0) : 0;
+  const tier = getCurrentTier(bookings);
+  return isPremium() ? tier.premRate : tier.freeRate;
+}
+function getAvailableBalance() {
+  const s = initDCState();
+  if (isPremium()) return s.balance;
+  const cutoff = Date.now() - DC_FREE_EXPIRY_DAYS * 86400000;
+  const validEarned = (s.history || [])
+    .filter(h => h.type === 'earn' && h.ts && h.ts > cutoff)
+    .reduce((sum, h) => sum + h.amount, 0);
+  return Math.max(0, Math.min(s.balance, validEarned));
+}
+
+function awardDayCash(bookingTotal, bookingName, isPackage) {
+  if (!isLoggedIn()) return;
+  let s = initDCState();
+  s.bookings = (s.bookings || 0) + 1;
+  const tier = getCurrentTier(s.bookings);
+  const baseRate = isPremium() ? tier.premRate : tier.freeRate;
+  const packageBonus = isPackage && isPremium() ? 1 : 0;
+  const rate = baseRate + packageBonus;
+  const earned = Math.max(1, Math.round(bookingTotal * rate / 100));
+  s.balance += earned;
+  s.totalEarned += earned;
+  s.lastActivity = Date.now();
+  s.history.unshift({
+    type: 'earn', desc: bookingName, amount: earned,
+    rate: rate + '%', ts: Date.now(),
+    date: new Date().toLocaleDateString('en-HK', {month:'short', day:'numeric', year:'numeric'})
+  });
+  saveDCState(s);
+  renderRewardsPage();
+  renderCards();
+  setTimeout(() => showSaveToast(`🪙 +HK$${earned} DayCash earned!`), 500);
+}
+
+function renderRewardsPage() {
+  const s = initDCState();
+  const bookings = s.bookings || 0;
+  const prem = isPremium();
+  const tier = getCurrentTier(bookings);
+  const nextTier = prem ? null : DC_TIERS.find(t => t.minBookings > bookings);
+  const availBal = getAvailableBalance();
+  const redeemCap = prem ? DC_PREM_REDEEM_CAP : DC_FREE_REDEEM_CAP;
+
+  // Balance card
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const setHTML = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+  set('daycash-amount', `HK$${availBal}`);
+  setHTML('daycash-sub', isLoggedIn()
+    ? `${tier.icon} ${tier.name}${prem ? ' · <span style="color:var(--gold)">✨ Premium</span>' : ''}`
+    : 'Log in to start earning');
+  set('history-balance-display', `Available: HK$${availBal}`);
+
+  // Highlight tier cards
+  DC_TIERS.forEach(t => {
+    const el = document.getElementById('tier-' + t.id);
+    if (!el) return;
+    el.querySelectorAll('.tier-current-badge').forEach(b => b.remove());
+    const isCurrent = t.id === tier.id;
+    if (isCurrent) {
+      el.classList.add('current');
+      const badge = document.createElement('div');
+      badge.className = 'tier-current-badge';
+      badge.textContent = prem && t.id === 'dragon' ? '✨ PREMIUM' : 'YOUR TIER';
+      el.appendChild(badge);
+    } else {
+      el.classList.remove('current');
+    }
+  });
+
+  // Progress bar
+  const fillEl = document.getElementById('progress-fill');
+  const curLabelEl = document.getElementById('progress-current-tier');
+  const nextLabelEl = document.getElementById('progress-next-tier');
+  if (fillEl && curLabelEl && nextLabelEl) {
+    if (prem) {
+      curLabelEl.textContent = `🐉 Dragon · ✨ Premium Member`;
+      nextLabelEl.textContent = 'Maximum tier · AI planner unlocked';
+      fillEl.style.width = '100%';
+    } else if (nextTier) {
+      const range = nextTier.minBookings - tier.minBookings;
+      const progress = bookings - tier.minBookings;
+      const pct = Math.min(100, Math.round(progress / range * 100));
+      fillEl.style.width = pct + '%';
+      curLabelEl.textContent = `${tier.icon} ${tier.name} · ${bookings} booking${bookings !== 1 ? 's' : ''}`;
+      nextLabelEl.textContent = `${nextTier.minBookings - bookings} more to ${nextTier.name} →`;
+    } else {
+      fillEl.style.width = '100%';
+      curLabelEl.textContent = `${tier.icon} ${tier.name} · ${bookings} bookings`;
+      nextLabelEl.textContent = 'Maximum free tier · Upgrade for Premium perks';
+    }
+  }
+
+  // Stats
+  const earnRate = getDayCashRate();
+  set('stat-trips', bookings);
+  set('stat-earned', `HK$${s.totalEarned}`);
+  set('stat-redeemed', `HK$${s.totalRedeemed || 0}`);
+  set('stat-rate', earnRate + '%' + (prem ? ' + 1% pkg' : ''));
+
+  // Show/hide banners
+  const upsellEl = document.getElementById('rewards-premium-upsell');
+  if (upsellEl) upsellEl.style.display = prem ? 'none' : 'flex';
+  const expiryEl = document.getElementById('rewards-expiry-notice');
+  if (expiryEl) expiryEl.style.display = prem ? 'none' : 'flex';
+
+  // History
+  const histEl = document.getElementById('rewards-history-list');
+  if (!histEl) return;
+  if (!s.history || s.history.length === 0) {
+    histEl.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--ink-muted);font-size:0.85rem">No activity yet. Book something to start earning DayCash!</div>`;
+    return;
+  }
+  histEl.innerHTML = s.history.slice(0, 15).map(h => `
+    <div class="history-row">
+      <div class="history-icon">${h.type === 'earn' ? '🪙' : '🛒'}</div>
+      <div class="history-info">
+        <strong>${h.desc}</strong>
+        <span>${h.date}${h.rate ? ' · ' + h.rate + ' earn rate' : ''}</span>
+      </div>
+      <div class="history-amount ${h.type}">${h.type === 'earn' ? '+' : '-'}HK$${h.amount}</div>
+    </div>`).join('');
+}
+
+// ─── REVIEW MODAL DATA ───
+const REVIEW_DATA = {
+  a1: { barDist:[0,5,15,82,198], reviews:[
+    {name:'Aaron W.', color:'#2196F3', stars:5, date:'2 weeks ago', text:'The sunset timing is absolutely perfect — arrive at 6:30pm and you\'ll get the golden hour from the water. My girlfriend was speechless.', tags:['Romantic','Iconic','MustDo']},
+    {name:'Mia Chen', color:'#E91E63', stars:5, date:'1 month ago', text:'Did this for our first date. Simple, affordable, magical. Honestly the most HK thing you can do. The breeze, the skyline, the vibes. 10/10.', tags:['FirstDate','Affordable','Skyline']},
+    {name:'Kevin L.', color:'#4CAF50', stars:5, date:'3 weeks ago', text:'Paired it with Tim Ho Wan dim sum after — the perfect budget date under $350 for two. Staff on the ferry are super friendly.', tags:['BudgetDate','StarFerry']},
+    {name:'Sophie T.', color:'#FF5722', stars:4, date:'5 days ago', text:'Great experience but can get crowded on weekends. Go on a weekday evening for the best experience. Still worth doing every time.', tags:['TipAlert','WeekdayBest']},
+  ]},
+  a2: { barDist:[2,10,18,120,434], reviews:[
+    {name:'Peak Lover', color:'#607D8B', stars:5, date:'1 week ago', text:'Went at night and the view will literally stop your heart. Go after 8pm for the city light show. Worth every cent of the Tier II package.', tags:['NightView','Breathtaking']},
+    {name:'Tiffany M.', color:'#9C27B0', stars:5, date:'3 weeks ago', text:'The tram ride up is half the fun! We screamed the whole way (not scared, just excited). The viewpoint is stunning. Essential HK experience.', tags:['TramRide','Essential','Views']},
+    {name:'Dave P.', color:'#F44336', stars:4, date:'1 month ago', text:'Amazing view but can be foggy some days — check the weather first. Clear night visits are absolutely unreal though.', tags:['WeatherTip','ClearNight']},
+  ]},
+  a3: { barDist:[0,3,8,68,124], reviews:[
+    {name:'HK Nocturne', color:'#3F51B5', stars:5, date:'4 days ago', text:'The guide knows every angle on the harbour that nobody talks about. I came with an iPhone and left with photos that looked professionally shot. Absolutely loved this.', tags:['Photography','Guides','NightShots']},
+    {name:'Sam K.', color:'#009688', stars:5, date:'2 weeks ago', text:'Solo outing and it was perfect. No awkward vibes, just a small group of people with cameras at night. The guide is hilarious too.', tags:['SoloFriendly','SmallGroup']},
+  ]},
+  a4: { barDist:[0,2,5,32,58], reviews:[
+    {name:'Emily T.', color:'#9C27B0', stars:5, date:'1 week ago', text:'Funniest girls day ever. NONE of us had any idea what we were doing. The instructor was so patient. We have wonky lumpy pots to show for it and zero regrets.', tags:['GirlsDay','Creative','Hilarious']},
+    {name:'James & Lily', color:'#E91E63', stars:5, date:'3 weeks ago', text:'Did this for our anniversary as something different. We both made each other gifts. She made me a cup, I made her a bowl. It was so wholesome.', tags:['Couples','Anniversary','Gift']},
+    {name:'Rachel L.', color:'#FF9800', stars:4, date:'2 months ago', text:'Great concept and lovely studio space. The 2 hours goes fast — wish it was a bit longer. Still highly recommend for something unique.', tags:['CreativeFun','UniqueDate']},
+  ]},
+  a5: { barDist:[0,4,12,58,82], reviews:[
+    {name:'Aberdeen Life', color:'#00838F', stars:5, date:'6 days ago', text:'This is the HK that tourists never see. The sampan ride through the typhoon shelter is surreal — boats, floating restaurants, the whole thing. Magic.', tags:['HiddenHK','Cultural','Authentic']},
+    {name:'Crew of 5', color:'#4CAF50', stars:5, date:'2 weeks ago', text:'Booked for a group of 5 and it was the best decision. The guide knows all the stories of the floating community. Genuinely moving experience.', tags:['GroupFriendly','Stories','Culture']},
+  ]},
+  a6: { barDist:[0,2,6,95,338], reviews:[
+    {name:'Tea Ceremony HK', color:'#795548', stars:5, date:'1 week ago', text:'I cancelled all my plans and came here solo. The best decision of the month. An hour of pure calm. The Yunnan teas are exceptional. Highly therapeutic.', tags:['SoloDay','Wellness','Calm']},
+    {name:'Marcus & Anna', color:'#FF5722', stars:5, date:'3 weeks ago', text:'Perfect slow date for people who are tired of loud bars. The host is incredibly knowledgeable about each tea\'s origin. Left feeling genuinely connected.', tags:['SlowLiving','Intimate','Educational']},
+    {name:'Irene T.', color:'#E91E63', stars:5, date:'1 month ago', text:'Brought my mum here for her birthday and she cried happy tears. The ceremony is so thoughtful and the teas are absolutely divine. Perfect for mums.', tags:['FamilyDay','Birthday','MumApproved']},
+  ]},
+  a7: { barDist:[0,3,8,28,50], reviews:[
+    {name:'Cocktail Chronicles', color:'#7B1FA2', stars:5, date:'1 week ago', text:'We were absolutely useless and still walked out with delicious cocktails. The bartender is a saint. Four of us went for a birthday and it was genuinely the best evening.', tags:['Birthday','Fun','Cocktails']},
+    {name:'Date Night Dan', color:'#2196F3', stars:5, date:'2 weeks ago', text:'My girlfriend loved this so much she wants to do it every month. You get printed recipe cards at the end which is such a nice touch.', tags:['DateNight','RecipeCards','Repeat']},
+  ]},
+  a8: { barDist:[0,5,22,95,145], reviews:[
+    {name:'Lamma Wanderer', color:'#388E3C', stars:5, date:'2 weeks ago', text:'Free activity, incredible views, finished at a seafood village. This is the essential HK experience for any group. Been 6 times and it never gets old.', tags:['Free','GroupHang','Hiking']},
+    {name:'Solo Hiker', color:'#607D8B', stars:4, date:'1 month ago', text:'Beautiful trail but can get muddy after rain. Wear proper shoes. The views from the top are absolutely worth it. Bring snacks!', tags:['HikingTips','ViewsFromTop']},
+  ]},
+  f1: { barDist:[2,8,18,182,682], reviews:[
+    {name:'Kevin L.', color:'#2196F3', stars:5, date:'2 weeks ago', text:'The harbour view from the rooftop is jaw-dropping. The Cantonese food is exceptional — not just pretty. Paired with the Star Ferry beforehand for a perfect Tier II date. My girlfriend is still talking about it.', tags:['Rooftop','HarbourView','Tier2']},
+    {name:'Fine Diner', color:'#E91E63', stars:5, date:'3 weeks ago', text:'SEVVA is a cut above. The BBQ pork is legendary and the view changes everything. This is the place to take someone who you really want to impress.', tags:['Impress','FineDining','MustBook']},
+    {name:'Anniversary Crew', color:'#9C27B0', stars:5, date:'1 month ago', text:'Booked for our 5th anniversary through Daycation Tier II. The reservation was seamless and they even noted it was our anniversary — got a surprise dessert plate!', tags:['Anniversary','Surprise','ServiceExcellence']},
+  ]},
+  f2: { barDist:[1,6,22,180,412], reviews:[
+    {name:'Rooftop Rita', color:'#E91E63', stars:5, date:'5 days ago', text:'Modern Cantonese done right. The cocktails are as good as the food. Perfect for a dressed-up girls dinner in the heart of Central.', tags:['GirlsDinner','ModernCantonese','Central']},
+    {name:'Food Critic', color:'#FF5722', stars:5, date:'2 weeks ago', text:'The signature prawn toast and the duck dishes are outstanding. Award-winning for good reason. Book at least 2 weeks ahead — always packed.', tags:['AwardWinning','BookAhead','OutstandingFood']},
+  ]},
+  f3: { barDist:[2,12,45,680,1602], reviews:[
+    {name:'Dim Sum Diaries', color:'#FF6B35', stars:5, date:'1 day ago', text:'A Michelin star for $60 per person. Still the best value in Hong Kong. The BBQ pork buns alone are worth the trip. Queue gets long — go before 12pm.', tags:['BestValue','Michelin','QueueTip']},
+    {name:'Noodle Queen', color:'#4CAF50', stars:5, date:'3 days ago', text:'My absolute favourite dim sum spot. Every single item is exceptional. The siu mai, har gau, turnip cake — all perfect. Been coming for 10 years.', tags:['Classic','AllTimeFav','Authentic']},
+    {name:'Budget Date King', color:'#2196F3', stars:5, date:'1 week ago', text:'The most impressive thing about Tim Ho Wan is that it punches way above its price point. First date food choice that will absolutely impress.', tags:['FirstDate','BudgetFriendly','Impressive']},
+  ]},
+  f4: { barDist:[0,8,32,180,225], reviews:[
+    {name:'Dessert Lover', color:'#E91E63', stars:5, date:'3 days ago', text:'The pastries are gorgeous and the atmosphere is lovely for an afternoon catch-up. Perfect snack tier choice after an activity. The tiramisu is exceptional.', tags:['AfternoonTea','Tiramisu','CafeVibes']},
+    {name:'Saturday Stroller', color:'#9C27B0', stars:4, date:'2 weeks ago', text:'Great desserts, a bit pricey but worth it for the quality. Lovely spot in Causeway Bay for a sweet treat break.', tags:['CausewayBay','Treats','Relaxed']},
+  ]},
+  f5: { barDist:[1,5,18,105,274], reviews:[
+    {name:'Foodie Marcus', color:'#FF5722', stars:5, date:'3 days ago', text:'The black cod miso is worth the entire trip alone. We did the Tier III Grand Package with private car and arrived feeling absolutely incredible. Exceptional service throughout.', tags:['BlackCodMiso','GrandPackage','TopService']},
+    {name:'Anniversary Planner', color:'#9C27B0', stars:5, date:'1 month ago', text:'Booked for a special anniversary. The team at Nobu was incredible — they noted it was our anniversary and the whole evening was unforgettable. Worth every dollar.', tags:['Anniversary','Unforgettable','LuxuryDining']},
+  ]},
+  f6: { barDist:[1,4,12,92,203], reviews:[
+    {name:'Rooftop Rita', color:'#E91E63', stars:5, date:'5 days ago', text:'The Pawn is Wan Chai\'s best rooftop — colonial building, great cocktails, genuinely good food that\'s not just about the views. Loved it for a girls dinner.', tags:['WanChai','RooftopBar','GirlsNight']},
+    {name:'Aberdeen Life', color:'#00838F', stars:5, date:'1 week ago', text:'Finished our Aberdeen cruise group hang here. The seafood feast after a day on the water is legendary. Huge portions, great value for a group.', tags:['GroupDining','Seafood','PostAdventure']},
+  ]},
+  f7: { barDist:[0,5,30,390,778], reviews:[
+    {name:'Street Food Fan', color:'#FF9800', stars:5, date:'1 day ago', text:'The OG Hong Kong experience. Egg waffles that are crispy outside, fluffy inside, and endlessly customisable. Perfect tier 1 snack pairing. Queue is always worth it.', tags:['StreetFood','EggWaffles','Classic']},
+    {name:'Girls Day', color:'#E91E63', stars:5, date:'5 days ago', text:'After pottery class, we came here. Best decision. Stood on the street eating waffles and laughing. Perfect Mong Kok afternoon energy.', tags:['PostActivity','MongKok','Vibes']},
+  ]},
+  f8: { barDist:[1,3,12,148,403], reviews:[
+    {name:'HK Nocturne', color:'#3F51B5', stars:5, date:'4 days ago', text:'Finished my night photography walk here with a solo cocktail. The harbour view from Aqua at night is the perfect end to any evening in HK. Treated myself and zero regrets.', tags:['NightCap','SoloFriendly','HarbourView']},
+    {name:'Luxury Date', color:'#880E4F', stars:5, date:'2 weeks ago', text:'Paired with the Peak Tram for a Tier II package. The harbour view from Aqua is arguably the best dining view in all of Hong Kong. Staff are exceptional.', tags:['BestView','PremiumDining','Tier2']},
+  ]},
+};
+
+function openReviewModal(type, id) {
+  const list = type === 'activity' ? activities : foods;
+  const item = list.find(x => x.id === id);
+  const data = REVIEW_DATA[id];
+  if (!item || !data) return;
+
+  document.getElementById('rm-emoji').textContent = item.emoji;
+  document.getElementById('rm-name').textContent = item.name;
+  document.getElementById('rm-meta').textContent = `${item.district}${item.duration ? ' · ' + item.duration : ''}${type === 'food' ? ' · ' + item.type : ''}`;
+
+  const earnRate = getDayCashRate();
+  const n = state.numPeople;
+  const totalPrice = type === 'activity' ? item.price * n : item.price + Math.max(0, (n-2)) * Math.round(item.price * 0.4);
+  const earnAmt = totalPrice > 0 ? Math.round(totalPrice * earnRate / 100) : 0;
+  const badgeEl = document.getElementById('rm-daycash-badge');
+  if (badgeEl) badgeEl.innerHTML = earnAmt > 0
+    ? `<span class="daycash-earn-badge">🪙 Earn HK$${earnAmt} DayCash with this booking</span>` : '';
+
+  document.getElementById('rm-big-num').textContent = item.rating;
+  document.getElementById('rm-big-stars').textContent = '★'.repeat(Math.floor(item.rating));
+  document.getElementById('rm-big-count').textContent = `Based on ${item.reviews.toLocaleString()} reviews`;
+
+  // Bar chart
+  const total = data.barDist.reduce((a,b) => a+b, 0);
+  document.getElementById('rm-bars').innerHTML = [5,4,3,2,1].map((star, i) => {
+    const count = data.barDist[4-i];
+    const pct = total > 0 ? Math.round(count/total*100) : 0;
+    return `<div class="rm-bar-row">
+      <span>${star}</span>
+      <div class="rm-bar-wrap"><div class="rm-bar-fill" style="width:${pct}%"></div></div>
+      <span>${count}</span>
+    </div>`;
+  }).join('');
+
+  // Reviews list
+  document.getElementById('rm-reviews-list').innerHTML = data.reviews.map(r => `
+    <div class="rm-review">
+      <div class="rm-review-header">
+        <div class="rm-review-avatar" style="background:${r.color}">${r.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="rm-review-name">${r.name}</div>
+        <div class="rm-review-stars">${'★'.repeat(r.stars)}</div>
+        <div class="rm-review-date">${r.date}</div>
+      </div>
+      <div class="rm-review-text">${r.text}</div>
+      ${r.tags.map(t => `<span class="rm-review-tag">#${t}</span>`).join('')}
+    </div>`).join('');
+
+  document.getElementById('review-modal-overlay').classList.add('open');
+}
+
+function closeReviewModal() {
+  document.getElementById('review-modal-overlay').classList.remove('open');
+}
+function handleReviewOverlayClick(e) {
+  if (e.target === document.getElementById('review-modal-overlay')) closeReviewModal();
+}
+
+// Award DayCash on booking confirmation
+
+</script>
+
+
+<!-- ─── EXPLORE PAGE ─── -->
+<div class="page" id="page-explore">
+  <div class="explore-page">
+    <div class="explore-topbar">
+      <div>
+        <h2>Explore <em>HK</em></h2>
+        <p style="font-size:0.82rem;color:var(--ink-muted);margin-top:3px">Real photos & videos from real people</p>
+      </div>
+      <div class="explore-search-wrap">
+        <span class="explore-search-icon">🔍</span>
+        <input class="explore-search" type="text" placeholder="Search reviews, spots, vibes..." oninput="filterExplore(this.value)">
+      </div>
+    </div>
+    <div class="explore-cats" id="explore-cats"></div>
+    <div class="explore-grid" id="explore-grid"></div>
+  </div>
+</div>
+
+
+<!-- ─── POST DETAIL MODAL ─── -->
+<div class="post-modal-overlay" id="post-modal-overlay" onclick="handlePostOverlayClick(event)">
+  <div class="post-modal" id="post-modal">
+    <div class="post-modal-media" id="post-modal-media">
+      <div class="post-modal-media-bg" id="post-modal-media-bg"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5) 0%,transparent 60%);z-index:1"></div>
+      <span id="post-modal-emoji" style="position:absolute;bottom:16px;left:20px;z-index:2;font-size:2rem;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))"></span>
+    </div>
+    <div class="post-modal-right">
+      <div class="post-modal-header">
+        <div class="post-modal-author">
+          <div class="post-modal-avatar" id="post-modal-avatar"></div>
+          <div>
+            <div style="font-size:0.875rem;font-weight:500;color:var(--ink)" id="post-modal-author-name"></div>
+            <div style="font-size:0.75rem;color:var(--ink-muted)" id="post-modal-date"></div>
+          </div>
+        </div>
+        <button class="post-modal-close" onclick="closePostModal()">✕</button>
+      </div>
+      <div class="post-modal-body">
+        <div class="post-modal-rating"><span class="stars" id="post-modal-stars"></span><span id="post-modal-rating-text"></span></div>
+        <div class="post-modal-title" id="post-modal-title"></div>
+        <div class="post-modal-text" id="post-modal-text"></div>
+        <div class="post-modal-tags" id="post-modal-tags"></div>
+        <div style="background:var(--cream);border-radius:var(--radius);padding:10px 14px;font-size:0.8rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px" id="post-modal-venue">
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comments-title">Comments</div>
+        <div id="post-modal-comments"></div>
+        <div class="comment-input-row">
+          <input class="comment-input" type="text" placeholder="Add a comment..." id="comment-input" onkeydown="if(event.key==='Enter')submitComment()">
+          <button class="comment-send" onclick="submitComment()">↑</button>
+        </div>
+      </div>
+      <div class="post-modal-actions">
+        <button class="post-action-btn" id="modal-like-btn" onclick="toggleModalLike()"><span id="modal-like-icon">♡</span> <span id="modal-like-count"></span></button>
+        <button class="post-action-btn" onclick="savePostPlan()">🔖 Save Plan</button>
+        <button class="post-action-btn" onclick="sharePost()" style="margin-left:auto">↗ Share</button>
+        <button style="background:var(--red);color:white;border:none;cursor:pointer;padding:9px 18px;border-radius:100px;font-size:0.82rem;font-weight:500;font-family:'DM Sans',sans-serif;transition:background 0.15s;margin-left:8px" onmouseover="this.style.background='var(--red-dark)'" onmouseout="this.style.background='var(--red)'" onclick="bookFromPost()">Book This ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── SAVED PAGE ─── -->
+<div class="page" id="page-saved">
+  <div class="saved-page">
+    <div class="saved-page-header">
+      <h2>Saved <em>Plans</em> ♥</h2>
+      <p>Your favourite Daycation packages, ready to book whenever you are.</p>
+    </div>
+    <div id="saved-content"></div>
+  </div>
+</div>
+
+
+<div class="page" id="page-garden">
+  <div class="garden-page">
+
+    <!-- Top bar -->
+    <div class="garden-topbar">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <h2>My Flower Garden 🌸</h2>
+          <div class="level-badge" id="level-badge">Lv.1 Seedling</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:0.8rem;color:var(--ink-muted)">XP to next level:</div>
+          <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+          <div style="font-size:0.8rem;color:var(--ink-muted)" id="xp-label">0 / 100 XP</div>
+        </div>
+      </div>
+      <div class="garden-stats">
+        <div class="garden-stat">
+          <span style="font-size:1.2rem">💧</span>
+          <div><div class="garden-stat-val" id="water-count">5</div><div class="garden-stat-label">Water left</div></div>
+        </div>
+        <div class="garden-stat">
+          <span style="font-size:1.2rem">🌸</span>
+          <div><div class="garden-stat-val" id="harvest-count">0</div><div class="garden-stat-label">Harvested</div></div>
+        </div>
+        <div class="garden-stat">
+          <span style="font-size:1.2rem">🎟️</span>
+          <div><div class="garden-stat-val" id="coupon-count">0</div><div class="garden-stat-label">Coupons</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="garden-layout">
+      <!-- Plot grid -->
+      <div>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
+          <div style="font-size:0.8rem;color:var(--ink-muted)">Selected tool:</div>
+          <div class="garden-actions" style="flex:1">
+            <button class="garden-action-btn active-tool" id="tool-plant" onclick="setTool('plant')">🌱 Plant</button>
+            <button class="garden-action-btn" id="tool-water" onclick="setTool('water')">💧 Water</button>
+            <button class="garden-action-btn" id="tool-harvest" onclick="setTool('harvest')">✂️ Harvest</button>
+          </div>
+        </div>
+        <div class="plot-grid" id="plot-grid"></div>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--ink-muted);text-align:center" id="garden-hint">
+          Select a tool above, then click a plot to use it
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div>
+        <!-- Seed picker -->
+        <div class="garden-panel">
+          <h4>🌱 Choose a Seed</h4>
+          <div class="seed-grid" id="seed-grid"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="garden-panel">
+          <h4>⏩ Speed Up</h4>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:1rem;line-height:1.6">Water your plants to speed up growth. Watered plants grow 2× faster!</p>
+          <button class="btn-primary" style="width:100%;padding:10px;font-size:0.875rem" onclick="waterAll()">💧 Water All Plants (costs 3 water)</button>
+        </div>
+
+        <!-- Coupons -->
+        <div class="garden-panel">
+          <h4>🎟️ Your Coupons</h4>
+          <div id="coupon-list"></div>
+          <div style="margin-top:0.75rem;background:var(--cream);border-radius:var(--radius);padding:0.75rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.6">
+            Harvest flowers to earn XP. Level up to unlock coupons for your Daycation packages!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="garden-toast" id="garden-toast"></div>
+
+
+</body>
+</html>
